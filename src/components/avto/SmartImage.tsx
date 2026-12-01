@@ -1,3 +1,4 @@
+import type React from "react";
 import { useEffect, useState, type ImgHTMLAttributes } from "react";
 
 export const FALLBACK_IMAGE = "/images/fallback-car.jpg";
@@ -6,6 +7,7 @@ interface SmartImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src
   /** Candidate photos, tried in order; the bundled fallback photo is always last. */
   srcs: string[];
   alt: string;
+  ref?: React.Ref<HTMLImageElement>;
 }
 
 /** <img> that walks through backup photos on load errors so nothing ever shows broken. */

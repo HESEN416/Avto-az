@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { COUNTRIES, COUNTRY_BY_ID, clean, type CountryId, type Values } from "@/lib/plate";
 import { useT } from "@/lib/i18n";
+import { PLATE_CARS } from "@/data/plate-cars";
+import { SmartImage } from "./SmartImage";
 
 type Size = "long" | "square";
 
@@ -59,7 +61,7 @@ function Fit({ x, y, w, size, text, color = C.ink, font = FONT, weight = 700 }: 
   );
 }
 
-function PlateSvg({ country, v, size, chip, label, svgRef }: { country: CountryId; v: Values; size: Size; chip: boolean; label: string; svgRef: React.Ref<SVGSVGElement> }) {
+function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { country: CountryId; v: Values; size: Size; chip: boolean; label: string; svgRef: React.Ref<SVGSVGElement>; flat?: boolean }) {
   const def = COUNTRY_BY_ID[country];
   const long = size === "long";
   const W = long ? 520 : 300, H = long ? 112 : 210;
@@ -73,7 +75,7 @@ function PlateSvg({ country, v, size, chip, label, svgRef }: { country: CountryI
   const rows = def.rows(v);
 
   return (
-    <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="h-auto w-full drop-shadow-2xl">
+    <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className={flat ? "block h-auto w-full" : "h-auto w-full drop-shadow-2xl"}>
       <defs>
         <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={C.white} /><stop offset="0.55" stopColor={C.metal} /><stop offset="1" stopColor={C.edge} />
@@ -170,6 +172,10 @@ export function PlateBuilder() {
   const [values, setValues] = useState<Values>(COUNTRY_BY_ID.az.defaults);
   const [size, setSize] = useState<Size>("long");
   const [chip, setChip] = useState(true);
+  const [carId, setCarId] = useState(PLATE_CARS[0]!.id);
+  const [view, setView] = useState<"car" | "plate">("car");
+  const car = PLATE_CARS.find((c) => c.id === carId) ?? PLATE_CARS[0]!;
+  const imgRef = useRef<HTMLImageElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const def = COUNTRY_BY_ID[country];
   const label = t("Qeydiyyat nişanı: {p}", { p: `${def.top(values)} ${def.main(values)}`.trim() });
@@ -179,37 +185,82 @@ export function PlateBuilder() {
     setValues(COUNTRY_BY_ID[id].defaults);
   };
 
+  // Plate placement on the car photo, in % of the photo width/height.
+  const [px, py, pw, ph] = car.plate;
+  const plateW = size === "long" ? pw : pw * 0.5;
+  const plateBox = { left: px + (pw - plateW) / 2, width: plateW, cy: py + ph / 2 };
+
   const download = () => {
     const svg = svgRef.current;
     if (!svg) return;
     const vb = svg.viewBox.baseVal;
-    const scale = 4;
     const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
-    const img = new Image();
-    img.onload = () => {
+    const plateImg = new Image();
+    plateImg.onload = () => {
       const canvas = document.createElement("canvas");
-      canvas.width = vb.width * scale;
-      canvas.height = vb.height * scale;
-      canvas.getContext("2d")?.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const ctx = canvas.getContext("2d");
+      const photo = imgRef.current;
+      if (!ctx) return;
+      if (view === "car" && photo && photo.naturalWidth) {
+        canvas.width = photo.naturalWidth;
+        canvas.height = photo.naturalHeight;
+        ctx.drawImage(photo, 0, 0);
+        const w = (plateBox.width / 100) * canvas.width;
+        const h = w * (vb.height / vb.width);
+        ctx.drawImage(plateImg, (plateBox.left / 100) * canvas.width, (plateBox.cy / 100) * canvas.height - h / 2, w, h);
+      } else {
+        canvas.width = vb.width * 4;
+        canvas.height = vb.height * 4;
+        ctx.drawImage(plateImg, 0, 0, canvas.width, canvas.height);
+      }
       URL.revokeObjectURL(url);
       const a = document.createElement("a");
-      a.download = `avto-az-${country}-${def.main(values).replace(/\s+/g, "-")}.png`;
+      a.download = `avto-az-${view === "car" ? car.id + "-" : ""}${country}-${def.main(values).replace(/\s+/g, "-")}.png`;
       a.href = canvas.toDataURL("image/png");
       a.click();
       toast.success(t("Şəkil yükləndi"));
     };
-    img.src = url;
+    plateImg.src = url;
   };
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_380px] lg:items-center">
-      <div className="surface grid min-h-80 place-items-center bg-grid p-6 sm:p-10">
-        <div className={size === "long" ? "w-full max-w-2xl" : "w-full max-w-xs"}>
-          <PlateSvg country={country} v={values} size={size} chip={chip} label={label} svgRef={svgRef} />
+      <div className="space-y-3">
+        <div className="studio-bg relative overflow-hidden rounded-2xl border border-border">
+          {view === "car" ? (
+            <div className="relative aspect-[4/3] w-full">
+              <SmartImage ref={imgRef} srcs={[car.src]} alt={`${car.brand} ${car.model}`} loading="eager" className="absolute inset-0 h-full w-full object-contain" />
+              <div className="absolute -translate-y-1/2" style={{ left: `${plateBox.left}%`, top: `${plateBox.cy}%`, width: `${plateBox.width}%` }}>
+                <PlateSvg country={country} v={values} size={size} chip={chip} label={label} svgRef={svgRef} flat />
+              </div>
+            </div>
+          ) : (
+            <div className="grid min-h-80 place-items-center p-6 sm:p-10">
+              <div className={size === "long" ? "w-full max-w-2xl" : "w-full max-w-xs"}>
+                <PlateSvg country={country} v={values} size={size} chip={chip} label={label} svgRef={svgRef} />
+              </div>
+            </div>
+          )}
         </div>
+        <p className="text-center text-xs text-muted-foreground">{t("Studiya görünüşü — vizual məqsədlidir.")}</p>
       </div>
 
       <div className="surface space-y-5 p-5">
+        <div>
+          <span className="mb-1.5 block text-xs font-medium text-muted-foreground">{t("Görünüş")}</span>
+          <Choice value={view} onChange={setView} options={[["car", t("Avtomobildə")], ["plate", t("Yalnız nömrə")]]} />
+        </div>
+        {view === "car" && (
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-medium text-muted-foreground">{t("Avtomobil modeli / Komplektasiya")}</span>
+            <Select value={carId} onValueChange={setCarId}>
+              <SelectTrigger className="h-10 bg-secondary/50"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {PLATE_CARS.map((c) => <SelectItem key={c.id} value={c.id}>{c.brand} {c.model}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </label>
+        )}
         <label className="block">
           <span className="mb-1.5 block text-xs font-medium text-muted-foreground">{t("Ölkə / Standart")}</span>
           <Select value={country} onValueChange={(v) => changeCountry(v as CountryId)}>

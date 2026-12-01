@@ -52,7 +52,7 @@ export const COUNTRIES: Country[] = [
     id: "az",
     label: "Azərbaycan (AZ)",
     fields: [f("region", "Bölgə kodu", "digits", 2, "10"), f("series", "Seriya hərfləri", "letters", 2, "AA"), f("number", "Nömrə", "digits", 3, "001")],
-    defaults: { region: "10", series: "AZ", number: "777" },
+    defaults: { region: "44", series: "HH", number: "444" },
     top: () => "",
     main: (v) => `${or(v["region"], "00")} ${or(v["series"], "AA")} ${or(v["number"], "000").padStart(3, "0")}`,
     rows: (v) => [`${or(v["region"], "00")} ${or(v["series"], "AA")}`, or(v["number"], "000").padStart(3, "0")],

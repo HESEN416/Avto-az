@@ -246,3 +246,8 @@
     html { scroll-behavior: auto; }
   }
 }
+
+/* Clean photo-studio backdrop for the plate builder (always light, like a real studio). */
+.studio-bg {
+  background: radial-gradient(ellipse at 50% 40%, #ffffff 55%, #eef0f3 100%);
+}

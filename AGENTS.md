@@ -35,3 +35,4 @@ use the editor.
 - Pure catalog rules (filtering, dependent selects, compare limit) live in src/lib/catalog.ts and are covered by src/test/catalog.test.ts.
 - UI text goes through `useT()` from src/lib/i18n.tsx (keys are the AZ source strings; `tv()` localizes generated tech values/units) so every page switches AZ/EN/RU without reload.
 - Plate formats per country live in src/lib/plate.ts (pure, tested in src/test/plate.test.ts); PlateBuilder renders SVG and exports PNG via canvas, so plate text uses system fonts + textLength.
+- "Öz nömrəm" car previews are generated studio front views (src/data/plate-cars.ts) with a measured blank-plate box; the SVG plate is overlaid there and composited onto the photo for PNG export.
