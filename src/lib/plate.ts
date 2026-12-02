@@ -1,4 +1,5 @@
-export type CountryId = "az" | "de" | "us" | "tr" | "ae" | "jp";
+export type CountryId = "az" | "de" | "us" | "tr" | "ae" | "jp" | "uk";
+export const showsAzChip = (country: CountryId, chip: boolean): boolean => country === "az" && chip;
 export type Kind = "digits" | "letters" | "kana" | "word" | "alnum";
 export type Values = Record<string, string>;
 
@@ -62,7 +63,7 @@ export const COUNTRIES: Country[] = [
     id: "de",
     label: "Almaniya (DE)",
     fields: [f("city", "Şəhər kodu", "letters", 3, "B"), f("letters", "Hərflər", "letters", 2, "AB"), f("number", "Rəqəmlər", "digits", 4, "1234")],
-    defaults: { city: "B", letters: "AZ", number: "1918" },
+    defaults: { city: "M", letters: "AB", number: "1234" },
     top: () => "",
     main: (v) => `${or(v["city"], "B")} ${or(v["letters"], "A")} ${or(v["number"], "1")}`,
     rows: (v) => [`${or(v["city"], "B")} ${or(v["letters"], "A")}`, or(v["number"], "1")],
@@ -82,11 +83,21 @@ export const COUNTRIES: Country[] = [
     id: "tr",
     label: "Türkiyə (TR)",
     fields: [f("province", "İl kodu", "digits", 2, "34"), f("letters", "Hərflər", "letters", 3, "ABC"), f("number", "Rəqəmlər", "digits", 4, "123")],
-    defaults: { province: "34", letters: "AZ", number: "1923" },
+    defaults: { province: "34", letters: "ABC", number: "123" },
     top: () => "",
     main: (v) => `${or(v["province"], "34")} ${or(v["letters"], "A")} ${or(v["number"], "00")}`,
     rows: (v) => [`${or(v["province"], "34")} ${or(v["letters"], "A")}`, or(v["number"], "00")],
-    random: (r) => ({ province: String(Math.floor(r() * 81) + 1).padStart(2, "0"), letters: letters(r, 1 + Math.floor(r() * 3)), number: digits(r, 2 + Math.floor(r() * 3)) }),
+    random: (r) => ({ province: String(Math.floor(r() * 81) + 1).padStart(2, "0"), letters: letters(r, 3), number: digits(r, 3) }),
+  },
+  {
+    id: "uk",
+    label: "Böyük Britaniya (UK)",
+    fields: [f("area", "Bölgə hərfləri", "letters", 2, "AB"), f("age", "İl kodu", "digits", 2, "12"), f("series", "Seriya hərfləri", "letters", 3, "CDE")],
+    defaults: { area: "AB", age: "12", series: "CDE" },
+    top: () => "",
+    main: (v) => `${or(v["area"], "AB")}${or(v["age"], "12")} ${or(v["series"], "CDE")}`,
+    rows: (v) => [`${or(v["area"], "AB")}${or(v["age"], "12")}`, or(v["series"], "CDE")],
+    random: (r) => ({ area: letters(r, 2), age: pick(r, ["12", "22", "24", "25", "26", "62", "72", "74", "75", "76"]), series: letters(r, 3) }),
   },
   {
     id: "ae",

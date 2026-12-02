@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { COUNTRIES, COUNTRY_BY_ID, clean, type CountryId, type Values } from "@/lib/plate";
+import { COUNTRIES, COUNTRY_BY_ID, clean, showsAzChip, type CountryId, type Values } from "@/lib/plate";
 import { useT } from "@/lib/i18n";
 import { PLATE_CARS } from "@/data/plate-cars";
 import { SmartImage } from "./SmartImage";
@@ -43,19 +43,23 @@ function EuStars({ cx, cy, r }: { cx: number; cy: number; r: number }) {
     <g fill={C.star}>
       {Array.from({ length: 12 }, (_, i) => {
         const a = (Math.PI / 6) * i;
-        return <circle key={i} cx={cx + r * Math.cos(a)} cy={cy + r * Math.sin(a)} r={r * 0.16} />;
+        const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+        return <polygon key={i} points={Array.from({ length: 10 }, (_, j) => {
+          const angle = -Math.PI / 2 + j * Math.PI / 5, radius = r * (j % 2 ? 0.08 : 0.19);
+          return `${x + radius * Math.cos(angle)},${y + radius * Math.sin(angle)}`;
+        }).join(" ")} />;
       })}
     </g>
   );
 }
 
 /** Text that always fits its box: tall glyphs, width forced via textLength. */
-function Fit({ x, y, w, size, text, color = C.ink, font = FONT, weight = 700 }: { x: number; y: number; w: number; size: number; text: string; color?: string; font?: string; weight?: number }) {
+function Fit({ x, y, w, size, text, color = C.ink, font = FONT, weight = 700, embossed = true }: { x: number; y: number; w: number; size: number; text: string; color?: string; font?: string; weight?: number; embossed?: boolean }) {
   const natural = [...text].length * size * (font === JP_FONT ? 0.95 : 0.46);
   const len = Math.min(w, natural);
   return (
     <text x={x} y={y} textAnchor="middle" fontSize={size} fontFamily={font} fontWeight={weight} fill={color}
-      textLength={len} lengthAdjust="spacingAndGlyphs" filter="url(#emboss)">
+      textLength={len} lengthAdjust="spacingAndGlyphs" filter={embossed ? "url(#emboss)" : undefined}>
       {text}
     </text>
   );
@@ -65,7 +69,7 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
   const def = COUNTRY_BY_ID[country];
   const long = size === "long";
   const W = long ? 520 : 300, H = long ? 112 : 210;
-  const hasBand = country === "az" || country === "de" || country === "tr";
+  const hasBand = country === "az" || country === "de" || country === "tr" || country === "uk";
   const band = hasBand ? (long ? 50 : 58) : 0;
   const border = country === "jp" ? C.jpGreen : C.ink;
   const ink = country === "jp" ? C.jpGreen : C.ink;
@@ -84,28 +88,37 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
           <feDropShadow dx="0.8" dy="1.2" stdDeviation="0.5" floodColor="#000" floodOpacity="0.35" />
         </filter>
       </defs>
-      <rect x="1.5" y="1.5" width={W - 3} height={H - 3} rx="9" fill="url(#metal)" stroke={border} strokeWidth={country === "az" ? 2 : 3} />
-      {country !== "az" && <rect x="6" y="6" width={W - 12} height={H - 12} rx="6" fill="none" stroke={border} strokeWidth={country === "jp" ? 3 : 2} />}
+      <rect x="1.5" y="1.5" width={W - 3} height={H - 3} rx="9" fill={country === "uk" || country === "tr" || country === "de" ? C.white : "url(#metal)"} stroke={border} strokeWidth={hasBand ? 2 : 3} />
+      {!hasBand && <rect x="6" y="6" width={W - 12} height={H - 12} rx="6" fill="none" stroke={border} strokeWidth={country === "jp" ? 3 : 2} />}
 
       {/* Left band */}
       {country === "az" && (
         <g>
           <AzFlag x={long ? 22 : 18} y={long ? 20 : 24} w={long ? 38 : 42} />
           <text x={long ? 41 : 39} y={long ? 79 : 82} textAnchor="middle" fontSize={long ? 26 : 24} fontFamily="Arial,sans-serif" fontWeight={500} fill={C.ink}>AZ</text>
-          {chip && (
-            <g>
+          {showsAzChip(country, chip) && (
+            <g data-plate-chip="az">
               <rect x={long ? 36 : 34} y={long ? 90 : 100} width="10" height="7" rx="1" fill="#c9a227" stroke={C.ink} strokeWidth="0.5" />
               <path d={`M${long ? 41 : 39} ${long ? 90 : 100}v7M${long ? 36 : 34} ${long ? 93.5 : 103.5}h10`} stroke={C.ink} strokeWidth="0.4" />
             </g>
           )}
         </g>
       )}
-      {(country === "de" || country === "tr") && (
+      {(country === "de" || country === "tr" || country === "uk") && (
         <g>
           <path d={`M10 8h${band}v${H - 16}h-${band}a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z`} fill={C.euBlue} />
           {country === "de" && <EuStars cx={10 + band / 2} cy={long ? 34 : 50} r={long ? 13 : 16} />}
+          {country === "uk" && (
+            <svg x="15" y={long ? 22 : 34} width={band - 10} height="23" viewBox="0 0 60 30">
+              <rect width="60" height="30" fill={C.euBlue} />
+              <path d="M0 0L60 30M60 0L0 30" stroke={C.white} strokeWidth="6" />
+              <path d="M0 0L60 30M60 0L0 30" stroke={C.azRed} strokeWidth="2" />
+              <path d="M30 0V30M0 15H60" stroke={C.white} strokeWidth="10" />
+              <path d="M30 0V30M0 15H60" stroke={C.azRed} strokeWidth="6" />
+            </svg>
+          )}
           <text x={10 + band / 2} y={long ? 92 : 170} textAnchor="middle" fontSize={long ? 26 : 30} fontFamily={FONT} fontWeight={700} fill={C.white}>
-            {country === "de" ? "D" : "TR"}
+            {country === "de" ? "D" : country === "uk" ? "UK" : "TR"}
           </text>
         </g>
       )}
@@ -134,6 +147,21 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
             <text x={264} y={91} textLength={108} lengthAdjust="spacingAndGlyphs">{v["series"] || "AA"}</text>
             <text x={420} y={91} textLength={152} lengthAdjust="spacingAndGlyphs">{(v["number"] || "000").padStart(3, "0")}</text>
           </g>
+        ) : country === "de" ? (
+          <g>
+            <Fit x={112} y={87} w={74} size={86} text={v["city"] || "M"} font="'DIN Condensed','Arial Narrow',monospace" weight={500} />
+            <g data-plate-seals="de">
+              <circle cx="170" cy="39" r="12" fill={C.metal} stroke={C.ink} strokeWidth="1" />
+              <circle cx="170" cy="39" r="8" fill="none" stroke={C.ink} strokeWidth="0.7" strokeDasharray="1 2" />
+              <path d="M170 27V34" stroke={C.ink} strokeWidth="2" />
+              <circle cx="170" cy="73" r="12" fill={C.white} stroke={C.ink} strokeWidth="1" />
+              <circle cx="170" cy="73" r="9" fill="none" stroke={C.ink} strokeWidth="0.5" />
+              <path d="M166 67H174V76L170 79L166 76Z" fill={C.ink} />
+            </g>
+            <Fit x={346} y={87} w={304} size={86} text={`${v["letters"] || "AB"} ${v["number"] || "1234"}`} font="'DIN Condensed','Arial Narrow',monospace" weight={500} />
+          </g>
+        ) : country === "uk" || country === "tr" ? (
+          <Fit x={cx} y={87} w={avail - 8} size={88} text={def.main(v)} font="'Arial Narrow',Arial,sans-serif" weight={600} embossed={false} />
         ) : country === "jp" ? (
           <g>
             <Fit x={cx} y={42} w={avail * 0.6} size={28} text={top} color={ink} font={JP_FONT} />
@@ -153,8 +181,8 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
         </g>
       ) : (
         <g>
-          <Fit x={cx} y={country === "ae" ? 120 : country === "us" ? 112 : 98} w={avail * 0.95} size={country === "ae" ? 60 : 76} text={rows[0]} color={country === "us" ? C.usBlue : C.ink} />
-          <Fit x={cx} y={country === "us" ? 176 : 186} w={avail * 0.95} size={country === "us" ? 60 : 80} text={rows[1]} color={country === "us" ? C.usBlue : C.ink} />
+          <Fit x={cx} y={country === "ae" ? 120 : country === "us" ? 112 : 98} w={avail * 0.95} size={country === "ae" ? 60 : 76} text={rows[0]} color={country === "us" ? C.usBlue : C.ink} embossed={country !== "uk" && country !== "tr"} />
+          <Fit x={cx} y={country === "us" ? 176 : 186} w={avail * 0.95} size={country === "us" ? 60 : 80} text={rows[1]} color={country === "us" ? C.usBlue : C.ink} embossed={country !== "uk" && country !== "tr"} />
         </g>
       )}
     </svg>
@@ -179,9 +207,9 @@ export function PlateBuilder() {
   const [values, setValues] = useState<Values>(COUNTRY_BY_ID.az.defaults);
   const [size, setSize] = useState<Size>("long");
   const [chip, setChip] = useState(true);
-   const [carId, setCarId] = useState(PLATE_CARS[0]?.id ?? "");
+  const [carId, setCarId] = useState(PLATE_CARS[0]?.id ?? "");
   const [view, setView] = useState<"car" | "plate">("car");
-   const car = PLATE_CARS.find((c) => c.id === carId) ?? PLATE_CARS[0];
+  const car = PLATE_CARS.find((c) => c.id === carId) ?? PLATE_CARS[0];
   const imgRef = useRef<HTMLImageElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const def = COUNTRY_BY_ID[country];
@@ -290,7 +318,11 @@ export function PlateBuilder() {
           ))}
         </div>
         <p className="text-xs text-muted-foreground">
-          {t(country === "az" ? "Format: 2 rəqəm — 2 hərf — 3 rəqəm. Yalnız Latın hərfləri (A–Z)." : "Seçilmiş ölkənin formatına uyğun doldurun.")}
+          {t(country === "az" ? "Format: 2 rəqəm — 2 hərf — 3 rəqəm. Yalnız Latın hərfləri (A–Z)."
+            : country === "tr" ? "Format: 34 ABC 123 — il kodu, hərflər və rəqəmlər."
+            : country === "de" ? "Format: M AB 1234 — şəhər kodu, möhürlər, hərflər və rəqəmlər."
+            : country === "uk" ? "Format: AB12 CDE — 2 hərf, 2 rəqəm və 3 hərf. Ön lövhə ağdır."
+            : "Seçilmiş ölkənin formatına uyğun doldurun.")}
         </p>
         <Button variant="glass" className="w-full" onClick={() => setValues(def.random(Math.random))}>
           <Shuffle /> {t("Təsadüfi nömrə yarat")}
