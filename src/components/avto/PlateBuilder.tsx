@@ -78,27 +78,26 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
     <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className={flat ? "block h-auto w-full" : "h-auto w-full drop-shadow-2xl"}>
       <defs>
         <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={C.white} /><stop offset="0.55" stopColor={C.metal} /><stop offset="1" stopColor={C.edge} />
+          <stop offset="0" stopColor={C.white} /><stop offset="0.55" stopColor={country === "az" ? C.white : C.metal} /><stop offset="1" stopColor={country === "az" ? C.metal : C.edge} />
         </linearGradient>
         <filter id="emboss" x="-5%" y="-10%" width="110%" height="120%">
           <feDropShadow dx="0.8" dy="1.2" stdDeviation="0.5" floodColor="#000" floodOpacity="0.35" />
         </filter>
       </defs>
-      <rect x="1.5" y="1.5" width={W - 3} height={H - 3} rx="9" fill="url(#metal)" stroke={border} strokeWidth="3" />
-      <rect x="6" y="6" width={W - 12} height={H - 12} rx="6" fill="none" stroke={border} strokeWidth={country === "jp" ? 3 : 2} />
+      <rect x="1.5" y="1.5" width={W - 3} height={H - 3} rx="9" fill="url(#metal)" stroke={border} strokeWidth={country === "az" ? 2 : 3} />
+      {country !== "az" && <rect x="6" y="6" width={W - 12} height={H - 12} rx="6" fill="none" stroke={border} strokeWidth={country === "jp" ? 3 : 2} />}
 
       {/* Left band */}
       {country === "az" && (
         <g>
-          <AzFlag x={14} y={long ? 16 : 24} w={band - 8} />
-          <text x={10 + band / 2} y={long ? 62 : 82} textAnchor="middle" fontSize={long ? 18 : 22} fontFamily={FONT} fontWeight={700} fill={C.ink}>AZ</text>
+          <AzFlag x={long ? 22 : 18} y={long ? 20 : 24} w={long ? 38 : 42} />
+          <text x={long ? 41 : 39} y={long ? 79 : 82} textAnchor="middle" fontSize={long ? 26 : 24} fontFamily="Arial,sans-serif" fontWeight={500} fill={C.ink}>AZ</text>
           {chip && (
             <g>
-              <rect x={10 + band / 2 - 7} y={long ? 76 : 100} width="14" height="10" rx="2" fill="#c9a227" stroke={C.ink} strokeWidth="0.6" />
-              <path d={`M${10 + band / 2} ${long ? 76 : 100}v10M${10 + band / 2 - 7} ${long ? 81 : 105}h14`} stroke={C.ink} strokeWidth="0.5" />
+              <rect x={long ? 36 : 34} y={long ? 90 : 100} width="10" height="7" rx="1" fill="#c9a227" stroke={C.ink} strokeWidth="0.5" />
+              <path d={`M${long ? 41 : 39} ${long ? 90 : 100}v7M${long ? 36 : 34} ${long ? 93.5 : 103.5}h10`} stroke={C.ink} strokeWidth="0.4" />
             </g>
           )}
-          <line x1={10 + band + 3} y1="12" x2={10 + band + 3} y2={H - 12} stroke={C.ink} strokeWidth="1" opacity="0.2" />
         </g>
       )}
       {(country === "de" || country === "tr") && (
@@ -127,7 +126,15 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
 
       {/* Main text */}
       {long ? (
-        country === "jp" ? (
+        country === "az" ? (
+          // Independent glyph boxes preserve real spaces and reserve the flag/AZ area.
+          // Plain SVG text uses the same system font and geometry in both views and PNG.
+          <g fill={C.ink} fontFamily="Arial,sans-serif" fontSize={96} fontWeight={500} textAnchor="middle">
+            <text x={130} y={91} textLength={92} lengthAdjust="spacingAndGlyphs">{v["region"] || "00"}</text>
+            <text x={264} y={91} textLength={108} lengthAdjust="spacingAndGlyphs">{v["series"] || "AA"}</text>
+            <text x={420} y={91} textLength={152} lengthAdjust="spacingAndGlyphs">{(v["number"] || "000").padStart(3, "0")}</text>
+          </g>
+        ) : country === "jp" ? (
           <g>
             <Fit x={cx} y={42} w={avail * 0.6} size={28} text={top} color={ink} font={JP_FONT} />
             <Fit x={cx} y={96} w={avail * 0.9} size={54} text={def.main(v)} color={ink} font={JP_FONT} />
@@ -172,9 +179,9 @@ export function PlateBuilder() {
   const [values, setValues] = useState<Values>(COUNTRY_BY_ID.az.defaults);
   const [size, setSize] = useState<Size>("long");
   const [chip, setChip] = useState(true);
-  const [carId, setCarId] = useState(PLATE_CARS[0]!.id);
+   const [carId, setCarId] = useState(PLATE_CARS[0]?.id ?? "");
   const [view, setView] = useState<"car" | "plate">("car");
-  const car = PLATE_CARS.find((c) => c.id === carId) ?? PLATE_CARS[0]!;
+   const car = PLATE_CARS.find((c) => c.id === carId) ?? PLATE_CARS[0];
   const imgRef = useRef<HTMLImageElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const def = COUNTRY_BY_ID[country];
@@ -184,6 +191,8 @@ export function PlateBuilder() {
     setCountry(id);
     setValues(COUNTRY_BY_ID[id].defaults);
   };
+
+  if (!car) return null;
 
   // Plate placement on the car photo, in % of the photo width/height.
   const [px, py, pw, ph] = car.plate;
