@@ -28,10 +28,15 @@ const DICT: Record<string, [en: string, ru: string]> = {
   "Qlobal avtomobil ensiklopediyası": ["Global car encyclopedia", "Глобальная автоэнциклопедия"],
   "Avtomobili tanı.": ["Know the car.", "Узнай автомобиль."],
   "Tarixini oxu.": ["Read its story.", "Прочитай его историю."],
-  "10 məşhur markanın klassik və yeni nəsil modelləri: real zavod fotoları, mühərrik və performans göstəriciləri, ölçülər və hər modelin qısa tarixçəsi — bir yerdə.": [
-    "Classic and new-generation models from 10 famous brands: real factory photos, engine and performance figures, dimensions and a short history of every model — in one place.",
-    "Классические и новые модели 10 известных марок: реальные заводские фото, характеристики двигателя и динамики, габариты и краткая история каждой модели — в одном месте.",
+  "{n} məşhur markanın klassik və yeni nəsil modelləri: real zavod fotoları, mühərrik və performans göstəriciləri, ölçülər və hər modelin qısa tarixçəsi — bir yerdə.": [
+    "Classic and new-generation models from {n} famous brands: real factory photos, engine and performance figures, dimensions and a short history of every model — in one place.",
+    "Классические и новые модели {n} известных марок: реальные заводские фото, характеристики двигателя и динамики, габариты и краткая история каждой модели — в одном месте.",
   ],
+  "{n} markanı kəşf et": ["Explore {n} brands", "Откройте {n} марок"],
+  "Cənubi Koreya": ["South Korea", "Южная Корея"],
+  "Naqoya": ["Nagoya", "Нагоя"],
+  "Seul": ["Seoul", "Сеул"],
+  "Yokohama": ["Yokohama", "Йокогама"],
   "Kataloqa bax": ["Browse catalog", "Открыть каталог"],
   "Markaları kəşf et": ["Explore brands", "Обзор марок"],
   Marka: ["Brand", "Марка"],

@@ -9,3 +9,5 @@
 - [x] "Öz nömrəm": ölkə seçimi (AZ/DE/US/TR/AE/JP), AZ lövhəsi tiresiz, dar şrift, kiçik çip
 - [x] AZ lövhəsi referansa uyğun: incə haşiyə, ayrı bayraq/AZ sahəsi, hündür dar simvollar; avtomobil və PNG-də eyni görünüş
 - [x] AZ çip seçimi, TR/DE standart detalları, UK ön lövhəsi və ölkəyə uyğun formatlar
+- [ ] Azərbaycan nömrəsinin şrifti və çərçivəsi göndərilən şəklə uyğun
+- [ ] İstənilən 10 marka üçün hərəsində ən azı 7 model/versiya, fotolar və filtr yoxlaması

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/kataloq")({
       { title: "Kataloq — Avto.az" },
       { name: "description", content: "Marka, model, nəsil, ban növü, yanacaq və at gücünə görə avtomobil kataloqu." },
       { property: "og:title", content: "Avtomobil kataloqu — Avto.az" },
-      { property: "og:description", content: "76 model və nəslin texniki göstəriciləri bir kataloqda." },
+      { property: "og:description", content: `${CARS.length} model və versiyanın texniki göstəriciləri bir kataloqda.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

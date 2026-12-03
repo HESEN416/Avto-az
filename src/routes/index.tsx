@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomeHero } from "@/components/avto/HomeHero";
 import { AboutSection } from "@/components/avto/AboutSection";
+import { BRANDS } from "@/data/brands";
+import { CARS } from "@/data/cars";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -9,10 +11,10 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Mercedes-Benz, BMW, Audi, Volkswagen, Lada, BYD, Porsche, Bentley, Rolls-Royce və Volvo — klassik və yeni nəsillərin texniki göstəriciləri və tarixçəsi.",
+          BRANDS.map((b) => b.name).join(", ") + " — klassik və yeni nəsillərin texniki göstəriciləri və tarixçəsi.",
       },
       { property: "og:title", content: "Avto.az — Qlobal Avtomobil Ensiklopediyası" },
-      { property: "og:description", content: "10 marka, 76 model və nəsil: real fotolar, tam texniki göstəricilər və müqayisə." },
+      { property: "og:description", content: `${BRANDS.length} marka, ${CARS.length} model və versiya: real fotolar, texniki göstəricilər və müqayisə.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

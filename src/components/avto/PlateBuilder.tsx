@@ -8,6 +8,7 @@ import { COUNTRIES, COUNTRY_BY_ID, clean, showsAzChip, type CountryId, type Valu
 import { useT } from "@/lib/i18n";
 import { PLATE_CARS } from "@/data/plate-cars";
 import { SmartImage } from "./SmartImage";
+import { AzPlateText } from "./AzPlateText";
 
 type Size = "long" | "square";
 
@@ -89,17 +90,18 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
         </filter>
       </defs>
       <rect x="1.5" y="1.5" width={W - 3} height={H - 3} rx="9" fill={country === "uk" || country === "tr" || country === "de" ? C.white : "url(#metal)"} stroke={border} strokeWidth={hasBand ? 2 : 3} />
+      {country === "az" && <rect x="5" y="5" width={W - 10} height={H - 10} rx="6" fill="none" stroke={C.ink} strokeWidth="1.3" />}
       {!hasBand && <rect x="6" y="6" width={W - 12} height={H - 12} rx="6" fill="none" stroke={border} strokeWidth={country === "jp" ? 3 : 2} />}
 
       {/* Left band */}
       {country === "az" && (
         <g>
-          <AzFlag x={long ? 22 : 18} y={long ? 20 : 24} w={long ? 38 : 42} />
-          <text x={long ? 41 : 39} y={long ? 79 : 82} textAnchor="middle" fontSize={long ? 26 : 24} fontFamily="Arial,sans-serif" fontWeight={500} fill={C.ink}>AZ</text>
+          <AzFlag x={long ? 26 : 18} y={long ? 20 : 24} w={long ? 39 : 42} />
+          <text x={long ? 45.5 : 39} y={long ? 80 : 82} textAnchor="middle" fontSize={long ? 26 : 24} fontFamily="Arial,sans-serif" fontWeight={500} fill={C.ink}>AZ</text>
           {showsAzChip(country, chip) && (
             <g data-plate-chip="az">
-              <rect x={long ? 36 : 34} y={long ? 90 : 100} width="10" height="7" rx="1" fill="#c9a227" stroke={C.ink} strokeWidth="0.5" />
-              <path d={`M${long ? 41 : 39} ${long ? 90 : 100}v7M${long ? 36 : 34} ${long ? 93.5 : 103.5}h10`} stroke={C.ink} strokeWidth="0.4" />
+              <rect x={long ? 40.5 : 34} y={long ? 90 : 100} width="10" height="7" rx="1" fill="#c9a227" stroke={C.ink} strokeWidth="0.5" />
+              <path d={`M${long ? 45.5 : 39} ${long ? 90 : 100}v7M${long ? 40.5 : 34} ${long ? 93.5 : 103.5}h10`} stroke={C.ink} strokeWidth="0.4" />
             </g>
           )}
         </g>
@@ -140,12 +142,10 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
       {/* Main text */}
       {long ? (
         country === "az" ? (
-          // Independent glyph boxes preserve real spaces and reserve the flag/AZ area.
-          // Plain SVG text uses the same system font and geometry in both views and PNG.
-          <g fill={C.ink} fontFamily="Arial,sans-serif" fontSize={96} fontWeight={500} textAnchor="middle">
-            <text x={130} y={91} textLength={92} lengthAdjust="spacingAndGlyphs">{v["region"] || "00"}</text>
-            <text x={264} y={91} textLength={108} lengthAdjust="spacingAndGlyphs">{v["series"] || "AA"}</text>
-            <text x={420} y={91} textLength={152} lengthAdjust="spacingAndGlyphs">{(v["number"] || "000").padStart(3, "0")}</text>
+          <g fill={C.ink}>
+            <AzPlateText text={v["region"] || "00"} x={91} y={17} width={85} height={79} />
+            <AzPlateText text={v["series"] || "AA"} x={215} y={17} width={91} height={79} />
+            <AzPlateText text={(v["number"] || "000").padStart(3, "0")} x={345} y={17} width={143} height={79} />
           </g>
         ) : country === "de" ? (
           <g>
@@ -174,6 +174,11 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
         ) : (
           <Fit x={cx} y={86} w={avail} size={80} text={def.main(v)} />
         )
+      ) : country === "az" ? (
+        <g fill={C.ink}>
+          <AzPlateText text={rows[0].replace(/ /g, "")} x={88} y={20} width={185} height={74} />
+          <AzPlateText text={rows[1]} x={94} y={117} width={171} height={74} />
+        </g>
       ) : country === "jp" ? (
         <g>
           <Fit x={cx} y={70} w={avail * 0.7} size={42} text={rows[0]} color={ink} font={JP_FONT} />

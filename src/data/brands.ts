@@ -8,7 +8,13 @@ export type BrandId =
   | "porsche"
   | "bentley"
   | "rolls-royce"
-  | "volvo";
+  | "volvo"
+  | "toyota"
+  | "lexus"
+  | "hyundai"
+  | "kia"
+  | "nissan";
+// Existing archive brands remain available alongside the requested expanded catalog.
 
 export interface Brand {
   id: BrandId;
@@ -31,6 +37,11 @@ export const BRANDS: Brand[] = [
   { id: "bentley", name: "Bentley", country: "Böyük Britaniya", founded: 1919, hq: "Kru", heroCar: "bentley-cgt" },
   { id: "rolls-royce", name: "Rolls-Royce", country: "Böyük Britaniya", founded: 1906, hq: "Qudvud", heroCar: "rr-cullinan" },
   { id: "volvo", name: "Volvo", country: "İsveç", founded: 1927, hq: "Göteborq", heroCar: "volvo-240" },
+  { id: "toyota", name: "Toyota", country: "Yaponiya", founded: 1937, hq: "Toyota", heroCar: "toyota-camry" },
+  { id: "lexus", name: "Lexus", country: "Yaponiya", founded: 1989, hq: "Naqoya", heroCar: "lexus-ls" },
+  { id: "hyundai", name: "Hyundai", country: "Cənubi Koreya", founded: 1967, hq: "Seul", heroCar: "hyundai-tucson" },
+  { id: "kia", name: "Kia", country: "Cənubi Koreya", founded: 1944, hq: "Seul", heroCar: "kia-stinger" },
+  { id: "nissan", name: "Nissan", country: "Yaponiya", founded: 1933, hq: "Yokohama", heroCar: "nissan-gt-r" },
 ];
 
 export const BRAND_BY_ID = Object.fromEntries(BRANDS.map((b) => [b.id, b])) as Record<BrandId, Brand>;

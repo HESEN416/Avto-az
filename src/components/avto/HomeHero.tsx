@@ -46,7 +46,7 @@ export function HomeHero() {
               {t("Tarixini oxu.")}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {t("10 məşhur markanın klassik və yeni nəsil modelləri: real zavod fotoları, mühərrik və performans göstəriciləri, ölçülər və hər modelin qısa tarixçəsi — bir yerdə.")}
+              {t("{n} məşhur markanın klassik və yeni nəsil modelləri: real zavod fotoları, mühərrik və performans göstəriciləri, ölçülər və hər modelin qısa tarixçəsi — bir yerdə.", { n: BRANDS.length })}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button variant="hero" size="xl" asChild>
