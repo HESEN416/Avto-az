@@ -2,7 +2,7 @@ import type { BrandId } from "./brands";
 import carImages from "./car-images.json";
 
 export type Era = "klassik" | "yeni";
-export type BodyType = "Sedan" | "Hetçbek" | "Kupe" | "Liftbek" | "Krossover" | "SUV";
+export type BodyType = "Sedan" | "Hetçbek" | "Kupe" | "Liftbek" | "Krossover" | "SUV" | "Universal";
 export type FuelType = "Benzin" | "Dizel" | "Hibrid" | "Elektrik";
 
 export interface Car {
@@ -43,6 +43,8 @@ export interface Car {
   history: string;
   images: string[];
   cover: string;
+  /** Newly added entry, distinct from the historical production era. */
+  added?: boolean;
 }
 
 type Raw = Omit<Car, "images" | "cover">;

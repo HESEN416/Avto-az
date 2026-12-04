@@ -11,8 +11,12 @@ export function AzPlateText({ text, x, y, width, height }: { text: string; x: nu
         const glyph = AZ_PLATE_GLYPHS[char];
         if (!glyph) return null;
         const [left, bottom, right, top] = glyph.bounds;
-        const sx = cell / (right - left), sy = height / (top - bottom);
-        return <path key={`${i}-${char}`} d={glyph.d} transform={`translate(${x + i * (cell + gap) - left * sx} ${y + top * sy}) scale(${sx} ${-sy})`} />;
+        const reference = AZ_PLATE_GLYPHS["0"];
+        const normalWidth = reference ? reference.bounds[2] - reference.bounds[0] : right - left;
+        // A narrow “1” stays narrow instead of being stretched to the width of “0”.
+        const sx = cell / Math.max(normalWidth, right - left), sy = height / (top - bottom);
+        const inset = (cell - (right - left) * sx) / 2;
+        return <path key={`${i}-${char}`} d={glyph.d} transform={`translate(${x + i * (cell + gap) + inset - left * sx} ${y + top * sy}) scale(${sx} ${-sy})`} />;
       })}
     </g>
   );

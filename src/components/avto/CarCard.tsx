@@ -40,7 +40,7 @@ export function CarCard({ car, compared, onToggleCompare }: Props) {
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-photo-fade" />
         <div className="absolute left-3 top-3 flex gap-1.5">
           <span className="rounded-full bg-background/80 px-2.5 py-0.5 text-[11px] font-medium backdrop-blur">
-            {t(car.era === "klassik" ? "Klassik" : "Yeni nəsil")}
+            {t(car.added ? "Yeni" : car.era === "klassik" ? "Klassik" : "Yeni nəsil")}
           </span>
           <span
             className={cn(

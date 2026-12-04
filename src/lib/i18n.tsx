@@ -34,6 +34,7 @@ const DICT: Record<string, [en: string, ru: string]> = {
   ],
   "{n} markanı kəşf et": ["Explore {n} brands", "Откройте {n} марок"],
   "Cənubi Koreya": ["South Korea", "Южная Корея"],
+  "Universal": ["Estate", "Универсал"],
   "Naqoya": ["Nagoya", "Нагоя"],
   "Seul": ["Seoul", "Сеул"],
   "Yokohama": ["Yokohama", "Йокогама"],

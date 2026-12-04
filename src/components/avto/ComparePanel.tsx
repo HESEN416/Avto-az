@@ -37,7 +37,7 @@ function AddSlot({ ids, onAdd }: { ids: string[]; onAdd: (id: string) => void })
               <SelectLabel className="text-primary">{b.name}</SelectLabel>
               {CARS.filter((c) => c.brand === b.id && !ids.includes(c.id)).map((c) => (
                 <SelectItem key={c.id} value={c.id}>
-                  {c.model} {c.generation} ({c.from})
+                  {c.model} {c.generation} · {c.trim} ({c.from})
                 </SelectItem>
               ))}
             </SelectGroup>

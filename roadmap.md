@@ -11,3 +11,6 @@
 - [x] AZ çip seçimi, TR/DE standart detalları, UK ön lövhəsi və ölkəyə uyğun formatlar
 - [ ] Azərbaycan nömrəsinin şrifti və çərçivəsi göndərilən şəklə uyğun
 - [ ] İstənilən 10 marka üçün hərəsində ən azı 7 model/versiya, fotolar və filtr yoxlaması
+- [ ] İstənilən 10 markanın hərəsində ən azı 11 model, yeni əlavə olunanlara Yeni etiketi
+- [ ] Kataloq/Markalar/Müqayisə: ağ studiya fonunda nömrəsiz model vizualları
+- [ ] Qalereyalar: ön/arxa/yan, mühərrik, cihaz paneli, təkər, baqaj, stoplar, salon

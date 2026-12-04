@@ -9,7 +9,7 @@ import { useT } from "@/lib/i18n";
 import { HP_LIMITS, activeFilterCount, generationsFor, modelsFor, type Filters } from "@/lib/catalog";
 
 const ALL = "__all";
-const BODIES: BodyType[] = ["Sedan", "Hetçbek", "Kupe", "Liftbek", "Krossover", "SUV"];
+const BODIES: BodyType[] = ["Sedan", "Hetçbek", "Kupe", "Liftbek", "Krossover", "SUV", "Universal"];
 const FUELS: FuelType[] = ["Benzin", "Dizel", "Hibrid", "Elektrik"];
 
 interface Props {
@@ -95,7 +95,7 @@ export function FilterBar({ filters, onChange, onReset }: Props) {
             value={filters.generation}
             onChange={(v) => onChange({ generation: v })}
             placeholder={t(filters.model ? "Bütün nəsillər" : "Əvvəlcə model seçin")}
-            options={gens.map((g) => ({ value: g.id, label: `${g.generation} (${g.from}–${g.to ?? tv("hazırda")})` }))}
+            options={gens.map((g) => ({ value: g.id, label: `${tv(g.generation)} · ${g.trim} (${g.from}–${g.to ?? tv("hazırda")})` }))}
             disabled={!filters.model}
           />
         </Field>
