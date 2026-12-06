@@ -11,20 +11,25 @@ import { SmartImage } from "./SmartImage";
 import { CarCard } from "./CarCard";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
+import { PHOTO_VIEWS, photosForView, type PhotoView } from "@/lib/gallery";
 
 export function CarDetail({ car }: { car: Car }) {
   const { compareIds, toggle } = useAvtoStore();
   const { t, tv, lang } = useT();
   const compared = compareIds.includes(car.id);
   const [index, setIndex] = useState(0);
-  const total = car.images.length;
+  const [view, setView] = useState<PhotoView | "all">("all");
+  const selected = view === "all" ? { images: car.images, available: true } : photosForView(car.images, view, car.cover);
+  const gallery = selected.images;
+  const total = gallery.length;
   const brand = BRAND_BY_ID[car.brand];
   const title = `${brand.name} ${car.model} ${car.generation}`;
 
-  useEffect(() => setIndex(0), [car.id]);
+  useEffect(() => { setIndex(0); setView("all"); }, [car.id]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (!total || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === "ArrowRight") setIndex((i) => (i + 1) % total);
       if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + total) % total);
     };
@@ -33,7 +38,7 @@ export function CarDetail({ car }: { car: Car }) {
   }, [total]);
 
   // Current photo first; the rest act as onError fallbacks.
-  const rotated = [...car.images.slice(index), ...car.images.slice(0, index)];
+  const rotated = [...gallery.slice(index), ...gallery.slice(0, index), ...car.images];
   const siblings = CARS.filter((c) => c.brand === car.brand && c.id !== car.id)
     .sort((a, b) => Number(b.model === car.model) - Number(a.model === car.model))
     .slice(0, 4);
@@ -47,14 +52,21 @@ export function CarDetail({ car }: { car: Car }) {
       </Button>
 
       {/* Gallery */}
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={t("Rakurs")}>
+        <Button variant="chip" size="sm" data-active={view === "all"} aria-pressed={view === "all"} onClick={() => { setView("all"); setIndex(0); }}>{t("Bütün fotolar")}</Button>
+        {PHOTO_VIEWS.map(([id, label]) => (
+          <Button key={id} variant="chip" size="sm" data-active={view === id} aria-pressed={view === id} onClick={() => { setView(id); setIndex(0); }}>{t(label)}</Button>
+        ))}
+      </div>
+      {!selected.available && <p className="mt-3 text-sm text-muted-foreground" role="status">{t("Bu rakursun ayrıca fotosu yoxdur. Həmin modelin real arxiv fotosu göstərilir.")}</p>}
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_120px]">
         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-muted">
           <SmartImage
             key={`${car.id}-${index}`}
             srcs={rotated}
-            alt={`${title} — foto ${index + 1}`}
+            alt={`${title} — ${view === "all" ? t("Bütün fotolar") : t(PHOTO_VIEWS.find(([id]) => id === view)?.[1] ?? "Digər detallar")} — ${index + 1}`}
             loading="eager"
-            className="h-full w-full object-cover animate-in fade-in duration-300"
+            className="h-full w-full object-contain animate-in fade-in duration-300"
           />
           {total > 1 && (
             <>
@@ -79,18 +91,18 @@ export function CarDetail({ car }: { car: Car }) {
           </span>
         </div>
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-8 lg:max-h-[min(56vw,640px)] lg:grid-cols-1 lg:overflow-y-auto lg:pr-1 scrollbar-thin">
-          {car.images.map((src, i) => (
-            <button
+          {gallery.map((src, i) => (
+            <Button variant="ghost"
               key={src}
               onClick={() => setIndex(i)}
               className={cn(
-                "aspect-[4/3] overflow-hidden rounded-md border-2 transition",
+                "h-auto aspect-[4/3] overflow-hidden rounded-md border-2 p-0 transition",
                 i === index ? "border-primary" : "border-transparent opacity-60 hover:opacity-100",
               )}
-              aria-label={`Foto ${i + 1}`}
+              aria-label={t("Foto {n}", { n: i + 1 })}
             >
               <SmartImage srcs={[src, ...car.images.filter((s) => s !== src)]} alt={`${title} — kiçik foto ${i + 1}`} className="h-full w-full object-cover" />
-            </button>
+            </Button>
           ))}
         </div>
       </div>

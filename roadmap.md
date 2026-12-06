@@ -9,8 +9,10 @@
 - [x] "Öz nömrəm": ölkə seçimi (AZ/DE/US/TR/AE/JP), AZ lövhəsi tiresiz, dar şrift, kiçik çip
 - [x] AZ lövhəsi referansa uyğun: incə haşiyə, ayrı bayraq/AZ sahəsi, hündür dar simvollar; avtomobil və PNG-də eyni görünüş
 - [x] AZ çip seçimi, TR/DE standart detalları, UK ön lövhəsi və ölkəyə uyğun formatlar
-- [ ] Azərbaycan nömrəsinin şrifti və çərçivəsi göndərilən şəklə uyğun
+- [x] Azərbaycan nömrəsinin şrifti və çərçivəsi göndərilən şəklə uyğun
 - [ ] İstənilən 10 marka üçün hərəsində ən azı 7 model/versiya, fotolar və filtr yoxlaması
 - [ ] İstənilən 10 markanın hərəsində ən azı 11 model, yeni əlavə olunanlara Yeni etiketi
 - [ ] Kataloq/Markalar/Müqayisə: ağ studiya fonunda nömrəsiz model vizualları
 - [ ] Qalereyalar: ön/arxa/yan, mühərrik, cihaz paneli, təkər, baqaj, stoplar, salon
+- [ ] Bütün 15 markada real foto auditi və foto təmizliyi — hər versiya üçün təsdiqlənmiş foto materialları çatışmır
+- [x] Detal səhifəsində tərcüməli rakurs seçimləri və modelə uyğun ehtiyat görüntü
