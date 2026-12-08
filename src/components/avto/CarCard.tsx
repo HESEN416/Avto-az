@@ -31,27 +31,26 @@ export function CarCard({ car, compared, onToggleCompare }: Props) {
         compared && "border-primary/70 ring-1 ring-primary/40",
       )}
     >
-      <Link to="/avtomobil/$id" params={{ id: car.id }} className="relative block aspect-[16/10] overflow-hidden bg-muted" aria-label={`${brand.name} ${car.model} ${car.generation} — ${t("ətraflı bax")}`}>
+      <Link to="/avtomobil/$id" params={{ id: car.id }} className="relative block aspect-[16/10] overflow-hidden bg-white" aria-label={`${brand.name} ${car.model} ${car.generation} — ${t("ətraflı bax")}`}>
         <SmartImage
           srcs={car.images}
           alt={`${brand.name} ${car.model} ${car.generation}`}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-contain bg-white p-2 transition-transform duration-700 group-hover:scale-[1.02]"
         />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-photo-fade" />
         <div className="absolute left-3 top-3 flex gap-1.5">
-          <span className="rounded-full bg-background/80 px-2.5 py-0.5 text-[11px] font-medium backdrop-blur">
+          <span className="rounded-full border border-border bg-white/95 px-2.5 py-0.5 text-[11px] font-medium backdrop-blur">
             {t(car.added ? "Yeni" : car.era === "klassik" ? "Klassik" : "Yeni nəsil")}
           </span>
           <span
             className={cn(
               "rounded-full px-2.5 py-0.5 text-[11px] font-medium backdrop-blur",
-              car.fuel === "Elektrik" ? "bg-success/20 text-success" : car.fuel === "Hibrid" ? "bg-warning/20 text-warning" : "bg-background/80",
+              car.fuel === "Elektrik" ? "bg-success/20 text-success" : car.fuel === "Hibrid" ? "bg-warning/20 text-warning" : "border border-border bg-white/95",
             )}
           >
             {t(car.fuel)}
           </span>
         </div>
-        <span className="absolute bottom-3 right-3 rounded-md bg-background/80 px-2 py-0.5 font-mono text-[11px] backdrop-blur">
+        <span className="absolute bottom-3 right-3 rounded-md border border-border bg-white/95 px-2 py-0.5 font-mono text-[11px] backdrop-blur">
           {t("{n} foto", { n: car.images.length })}
         </span>
       </Link>

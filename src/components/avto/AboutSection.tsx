@@ -17,7 +17,7 @@ const CONTACT = [
 export function AboutSection() {
   const { t } = useT();
   return (
-    <section id="haqqimizda" className="dark scroll-mt-20 border-t border-border bg-about text-foreground">
+    <section id="haqqimizda" className="scroll-mt-20 border-t border-border bg-about text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
           <div>

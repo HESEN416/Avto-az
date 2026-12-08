@@ -3,18 +3,16 @@ import { useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
 import { ImageOff } from "lucide-react";
 import { useT } from "@/lib/i18n";
 
-export const FALLBACK_IMAGE = "/images/fallback-car.jpg";
-
 interface SmartImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "onError"> {
-  /** Candidate photos, tried in order; the bundled fallback photo is always last. */
+  /** Candidate photos, tried in order. */
   srcs: string[];
   alt: string;
   ref?: React.Ref<HTMLImageElement>;
 }
 
-/** <img> that walks through backup photos on load errors so nothing ever shows broken. */
+/** <img> that walks through verified candidate photos on load errors. */
 export function SmartImage({ srcs, alt, loading = "lazy", ...rest }: SmartImageProps) {
-  const list = [...new Set([...srcs.filter(Boolean), FALLBACK_IMAGE])];
+  const list = [...new Set(srcs.filter(Boolean))];
   return <ImageCandidates key={list.join("|")} list={list} alt={alt} loading={loading} {...rest} />;
 }
 
@@ -29,7 +27,7 @@ function ImageCandidates({ list, alt, ref: forwardedRef, ...rest }: Omit<SmartIm
   }, [index]);
   if (index >= list.length) {
     return <span role="img" aria-label={`${alt} — ${t("Foto mövcud deyil")}`} className={rest.className}>
-      <span className="grid h-full w-full place-content-center gap-2 bg-muted text-center text-sm text-muted-foreground"><ImageOff className="mx-auto h-6 w-6" />{t("Foto mövcud deyil")}</span>
+      <span className="grid h-full w-full place-content-center gap-2 bg-white text-center text-sm text-muted-foreground"><ImageOff className="mx-auto h-6 w-6" />{t("Foto mövcud deyil")}</span>
     </span>;
   }
 

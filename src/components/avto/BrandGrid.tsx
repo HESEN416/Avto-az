@@ -27,15 +27,14 @@ export function BrandGrid() {
               resetFilters({ brand: b.id });
               navigate({ to: "/kataloq" });
             }}
-            className="group surface relative aspect-[4/5] overflow-hidden text-left transition-all hover:-translate-y-1 hover:border-primary/60"
+            className="group surface relative aspect-[4/5] overflow-hidden bg-white text-left transition-all hover:-translate-y-1 hover:border-primary/60"
           >
             <SmartImage
               srcs={hero.images}
               alt={`${b.name} ${hero.model} ${hero.generation}`}
-              className="absolute inset-0 h-full w-full object-cover opacity-75 transition-all duration-500 group-hover:scale-110 group-hover:opacity-95"
+              className="absolute inset-0 h-full w-full object-contain bg-white p-3 transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
-            <div className="relative flex h-full flex-col justify-end p-4">
+            <div className="relative flex h-full flex-col justify-end bg-gradient-to-t from-white via-white/90 to-transparent p-4 pt-32">
               <span className="font-display text-lg font-bold">{b.name}</span>
               <span className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                 <MapPin className="h-3 w-3" /> {t(b.hq)}, {t(b.country)} · {b.founded}

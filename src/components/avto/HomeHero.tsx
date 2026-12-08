@@ -82,7 +82,7 @@ export function HomeHero() {
               <Link
                 to="/avtomobil/$id"
                 params={{ id: car.id }}
-                className="group relative block aspect-[16/10] w-full overflow-hidden bg-muted"
+                className="group relative block aspect-[16/10] w-full overflow-hidden bg-white"
                 aria-label={`${brand.name} ${car.model} ${car.generation} — ${t("ətraflı bax")}`}
               >
                 <SmartImage
@@ -90,9 +90,8 @@ export function HomeHero() {
                   srcs={car.images}
                   alt={`${brand.name} ${car.model} ${car.generation}`}
                   loading="eager"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 animate-in fade-in"
+                  className="h-full w-full object-contain bg-white p-2 transition-transform duration-700 group-hover:scale-[1.02] animate-in fade-in"
                 />
-                <div className="absolute inset-0 bg-photo-fade" />
                 <span className="absolute left-4 top-4 rounded-full border border-border bg-background/70 px-3 py-1 font-mono text-[11px] uppercase tracking-wider backdrop-blur">
                   {t("Seçilmiş model")}
                 </span>
@@ -137,7 +136,7 @@ export function HomeHero() {
                     )}
                     title={`${BRAND_BY_ID[c.brand].name} ${c.model} ${c.generation}`}
                   >
-                    <SmartImage srcs={c.images} alt={`${c.model} ${c.generation}`} className="h-full w-full object-cover" />
+                    <SmartImage srcs={c.images} alt={`${c.model} ${c.generation}`} className="h-full w-full object-contain bg-white p-1" />
                   </button>
                 );
               })}

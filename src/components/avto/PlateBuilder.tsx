@@ -271,7 +271,7 @@ export function PlateBuilder() {
         <div className="studio-bg relative overflow-hidden rounded-2xl border border-border">
           {view === "car" ? (
             <div className="relative aspect-[4/3] w-full">
-              <SmartImage ref={imgRef} srcs={[car.src]} alt={`${car.brand} ${car.model}`} loading="eager" className="absolute inset-0 h-full w-full object-contain" />
+              <SmartImage ref={imgRef} srcs={[car.src]} alt={`${car.brand} ${car.model}`} loading="eager" className="absolute inset-0 h-full w-full bg-white object-contain" />
               <div className="absolute -translate-y-1/2" style={{ left: `${plateBox.left}%`, top: `${plateBox.cy}%`, width: `${plateBox.width}%` }}>
                 <PlateSvg country={country} v={values} size={size} chip={chip} label={label} svgRef={svgRef} flat />
               </div>
@@ -287,7 +287,7 @@ export function PlateBuilder() {
         <p className="text-center text-xs text-muted-foreground">{t("Studiya görünüşü — vizual məqsədlidir.")}</p>
       </div>
 
-      <div className="surface space-y-5 p-5">
+      <div className="plate-builder-controls surface space-y-5 p-5">
         <div>
           <span className="mb-1.5 block text-xs font-medium text-muted-foreground">{t("Görünüş")}</span>
           <Choice value={view} onChange={setView} options={[["car", t("Avtomobildə")], ["plate", t("Yalnız nömrə")]]} />

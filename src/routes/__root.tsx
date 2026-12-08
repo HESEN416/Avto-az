@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Avto.az — Avtomobil Ensiklopediyası" },
       { name: "description", content: "Avto.az — markalar, modellər, nəsillər və texniki göstəricilər kataloqu." },
       { name: "author", content: "Avto.az" },
-      { name: "theme-color", content: "#0b0f17" },
+      { name: "theme-color", content: "#ffffff" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -119,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="az" className="dark" suppressHydrationWarning>
+    <html lang="az" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -176,7 +176,7 @@ function CompareFab() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   if (compareIds.length === 0 || pathname === "/muqayise") return null;
   return (
-    <div className="fixed bottom-5 left-1/2 z-30 -translate-x-1/2 animate-in slide-in-from-bottom-4">
+    <div className="fixed bottom-4 right-4 z-30 max-w-[calc(100vw-2rem)] animate-in slide-in-from-bottom-4">
       <Button variant="hero" size="lg" className="rounded-full" asChild>
         <Link to="/muqayise">
           <GitCompareArrows /> {t("Müqayisəyə bax")} ({compareIds.length}/{MAX_COMPARE})

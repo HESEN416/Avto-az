@@ -153,8 +153,9 @@ const RAW: Raw[] = [
 
 const IMAGES = carImages as Record<string, string[]>;
 
-/** Photos showing the car from behind or from inside make weaker covers. */
-const NON_COVER = /(rear|heck|back|interior|innen|cockpit|dashboard|seat|hud)/i;
+/** Front-facing photos are preferred for catalog covers. */
+const FRONT_COVER = /(front|frontal|frontansicht|frontview|vorne|head[-_ ]?on)/i;
+const NON_COVER = /(rear|heck|back|interior|innen|cockpit|dashboard|seat|hud|side|profile)/i;
 
 /** Per-car photos that don't match the catalogued generation. */
 const EXCLUDE: Record<string, number[]> = {
@@ -164,7 +165,11 @@ const EXCLUDE: Record<string, number[]> = {
 export const CARS: Car[] = RAW.map((raw) => {
   const excluded = new Set(EXCLUDE[raw.id] ?? []);
   const images = (IMAGES[raw.id] ?? []).filter((_, i) => !excluded.has(i));
-  const cover = images.find((u) => !NON_COVER.test(decodeURIComponent(u.split("/").pop() ?? ""))) ?? images[0] ?? "";
+  const fileName = (url: string) => decodeURIComponent(url.split("/").pop() ?? "");
+  const cover = images.find((u) => FRONT_COVER.test(fileName(u)))
+    ?? images.find((u) => !NON_COVER.test(fileName(u)))
+    ?? images[0]
+    ?? "";
   const ordered = cover ? [cover, ...images.filter((u) => u !== cover)] : images;
   return { ...raw, images: ordered, cover };
 });

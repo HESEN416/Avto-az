@@ -60,13 +60,13 @@ export function CarDetail({ car }: { car: Car }) {
       </div>
       {!selected.available && <p className="mt-3 text-sm text-muted-foreground" role="status">{t("Bu rakursun ayrıca fotosu yoxdur. Həmin modelin real arxiv fotosu göstərilir.")}</p>}
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_120px]">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-muted">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-white">
           <SmartImage
             key={`${car.id}-${index}`}
             srcs={rotated}
             alt={`${title} — ${view === "all" ? t("Bütün fotolar") : t(PHOTO_VIEWS.find(([id]) => id === view)?.[1] ?? "Digər detallar")} — ${index + 1}`}
             loading="eager"
-            className="h-full w-full object-contain animate-in fade-in duration-300"
+            className="h-full w-full object-contain bg-white p-2 animate-in fade-in duration-300"
           />
           {total > 1 && (
             <>
@@ -101,7 +101,7 @@ export function CarDetail({ car }: { car: Car }) {
               )}
               aria-label={t("Foto {n}", { n: i + 1 })}
             >
-              <SmartImage srcs={[src, ...car.images.filter((s) => s !== src)]} alt={`${title} — kiçik foto ${i + 1}`} className="h-full w-full object-cover" />
+              <SmartImage srcs={[src, ...car.images.filter((s) => s !== src)]} alt={`${title} — kiçik foto ${i + 1}`} className="h-full w-full object-contain bg-white p-1" />
             </Button>
           ))}
         </div>

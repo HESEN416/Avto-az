@@ -34,12 +34,13 @@ function LangSwitch() {
 
 function ThemeToggle() {
   const { t } = useT();
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
 
   useEffect(() => {
-    const saved = localStorage.getItem("avto-theme") === "light";
-    setLight(saved);
-    document.documentElement.classList.toggle("dark", !saved);
+    const saved = localStorage.getItem("avto-theme");
+    const isLight = saved !== "dark";
+    setLight(isLight);
+    document.documentElement.classList.toggle("dark", !isLight);
   }, []);
 
   const toggle = () => {
