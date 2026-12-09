@@ -131,7 +131,7 @@ export function HomeHero() {
                     aria-selected={id === featuredId}
                     onClick={() => setFeaturedId(id)}
                     className={cn(
-                      "relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition-all",
+                      "relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-white transition-all",
                       id === featuredId ? "border-primary" : "border-transparent opacity-60 hover:opacity-100",
                     )}
                     title={`${BRAND_BY_ID[c.brand].name} ${c.model} ${c.generation}`}
