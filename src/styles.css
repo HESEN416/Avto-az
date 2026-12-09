@@ -114,12 +114,10 @@
   --sidebar-ring: #0b5cab;
 
   --gradient-accent: linear-gradient(115deg, #0b5cab, #1376c4);
-  --gradient-hero: radial-gradient(60% 70% at 78% 30%, rgb(19 118 196 / 10%), transparent 70%),
-    radial-gradient(45% 55% at 8% 0%, rgb(11 92 171 / 7%), transparent 70%);
-  --gradient-photo-fade: linear-gradient(180deg, transparent 45%, rgb(255 255 255 / 94%));
+  --gradient-hero: none;
   --shadow-card: 0 1px 0 rgb(19 34 56 / 5%), 0 18px 40px -24px rgb(19 34 56 / 30%);
   --shadow-glow: 0 10px 30px -10px rgb(11 92 171 / 34%);
-  --grid-line: rgb(19 34 56 / 6%);
+  --grid-line: transparent;
 }
 
 /* Optional dark theme, retained behind the header toggle. */
@@ -182,9 +180,6 @@
 }
 @utility bg-gradient-hero {
   background-image: var(--gradient-hero);
-}
-@utility bg-photo-fade {
-  background-image: var(--gradient-photo-fade);
 }
 @utility bg-grid {
   background-image:

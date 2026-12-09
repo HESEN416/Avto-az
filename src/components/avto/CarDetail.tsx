@@ -37,7 +37,7 @@ export function CarDetail({ car }: { car: Car }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [total]);
 
-  // Current photo first; the rest act as onError fallbacks.
+  // Current photo first; the remaining candidates are real alternate photos.
   const rotated = [...gallery.slice(index), ...gallery.slice(0, index), ...car.images];
   const siblings = CARS.filter((c) => c.brand === car.brand && c.id !== car.id)
     .sort((a, b) => Number(b.model === car.model) - Number(a.model === car.model))

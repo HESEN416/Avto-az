@@ -93,8 +93,8 @@ export function ComparePanel() {
                     <X className="h-3.5 w-3.5" />
                   </button>
                   <Link to="/avtomobil/$id" params={{ id: car.id }} className="block w-full text-left">
-                    <div className="aspect-[16/10] overflow-hidden bg-muted">
-                      <SmartImage srcs={car.images} alt={`${brand.name} ${car.model} ${car.generation}`} className="h-full w-full object-cover" />
+                    <div className="aspect-[16/10] overflow-hidden bg-white">
+                      <SmartImage srcs={car.images} alt={`${brand.name} ${car.model} ${car.generation}`} className="h-full w-full bg-white object-contain p-2" />
                     </div>
                     <div className="p-3">
                       <p className="text-[11px] text-muted-foreground">{brand.name}</p>
