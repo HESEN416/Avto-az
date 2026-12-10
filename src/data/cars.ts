@@ -153,6 +153,18 @@ const RAW: Raw[] = [
 
 const IMAGES = carImages as Record<string, string[]>;
 
+/** White-studio front views (public/images/plate-cars) for models with a verified match. */
+const STUDIO_COVER: Record<string, string> = {
+  "bmw-g30": "/images/plate-cars/bmw-535d.webp",
+  "mb-w214": "/images/plate-cars/merc-e-amg.webp",
+  "mb-w223": "/images/plate-cars/merc-s.webp",
+  "mb-w206": "/images/plate-cars/merc-c.webp",
+  "audi-a4-b9": "/images/plate-cars/audi-a4.webp",
+  "audi-a6-c8": "/images/plate-cars/audi-a6.webp",
+  "porsche-992": "/images/plate-cars/porsche-911.webp",
+  "porsche-cayenne": "/images/plate-cars/porsche-cayenne.webp",
+};
+
 /** Front-facing photos are preferred for catalog covers. */
 const FRONT_COVER = /(front|frontal|frontansicht|frontview|vorne|head[-_ ]?on)/i;
 const NON_COVER = /(rear|heck|back|interior|innen|cockpit|dashboard|seat|hud|side|profile)/i;
@@ -164,9 +176,12 @@ const EXCLUDE: Record<string, number[]> = {
 
 export const CARS: Car[] = RAW.map((raw) => {
   const excluded = new Set(EXCLUDE[raw.id] ?? []);
-  const images = (IMAGES[raw.id] ?? []).filter((_, i) => !excluded.has(i));
+  const base = (IMAGES[raw.id] ?? []).filter((_, i) => !excluded.has(i));
+  const studio = STUDIO_COVER[raw.id];
+  const images = studio ? [studio, ...base] : base;
   const fileName = (url: string) => decodeURIComponent(url.split("/").pop() ?? "");
-  const cover = images.find((u) => FRONT_COVER.test(fileName(u)))
+  const cover = studio
+    ?? images.find((u) => FRONT_COVER.test(fileName(u)))
     ?? images.find((u) => !NON_COVER.test(fileName(u)))
     ?? images[0]
     ?? "";

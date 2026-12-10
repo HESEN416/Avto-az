@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 - Catalog filters, sort and the compare list live in `AvtoStoreProvider` (src/lib/avto-store.tsx) mounted in `__root`, so they survive navigation between pages; compare ids persist in localStorage.
-- Car data is static (src/data/cars.ts + car-images.json from Wikimedia Commons); every photo renders through `SmartImage`, which falls back through other photos to /images/fallback-car.jpg.
+- Car data is static (src/data/cars.ts + car-images.json from Wikimedia Commons); every photo renders through `SmartImage`, which falls back through other photos before a non-broken unavailable state.
 - Gallery angle selection is centralized in src/lib/gallery.ts; unknown filenames remain unclassified details and missing angles reuse the same model's archive with an explicit notice, so no detail photo is fabricated. SmartImage exhausts distinct candidates before a non-broken unavailable state.
 - Pure catalog rules (filtering, dependent selects, compare limit) live in src/lib/catalog.ts and are covered by src/test/catalog.test.ts.
 - UI text goes through `useT()` from src/lib/i18n.tsx (keys are the AZ source strings; `tv()` localizes generated tech values/units) so every page switches AZ/EN/RU without reload.
