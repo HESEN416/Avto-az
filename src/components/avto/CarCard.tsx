@@ -33,7 +33,7 @@ export function CarCard({ car, compared, onToggleCompare }: Props) {
     >
       <Link to="/avtomobil/$id" params={{ id: car.id }} className="relative block aspect-[16/10] overflow-hidden bg-white" aria-label={`${brand.name} ${car.model} ${car.generation} — ${t("ətraflı bax")}`}>
         <SmartImage
-          srcs={car.images}
+          srcs={[car.cover]}
           alt={`${brand.name} ${car.model} ${car.generation}`}
           className="h-full w-full object-contain bg-white p-2 transition-transform duration-700 group-hover:scale-[1.02]"
         />
@@ -51,7 +51,7 @@ export function CarCard({ car, compared, onToggleCompare }: Props) {
           </span>
         </div>
         <span className="absolute bottom-3 right-3 rounded-md border border-border bg-white/95 px-2 py-0.5 font-mono text-[11px] backdrop-blur">
-          {t("{n} foto", { n: car.images.length })}
+          {t("Ön görünüş")}
         </span>
       </Link>
 

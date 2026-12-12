@@ -87,7 +87,7 @@ export function HomeHero() {
               >
                 <SmartImage
                   key={car.id}
-                  srcs={car.images}
+                  srcs={[car.cover]}
                   alt={`${brand.name} ${car.model} ${car.generation}`}
                   loading="eager"
                   className="h-full w-full object-contain bg-white p-2 transition-transform duration-700 group-hover:scale-[1.02] animate-in fade-in"
@@ -136,7 +136,7 @@ export function HomeHero() {
                     )}
                     title={`${BRAND_BY_ID[c.brand].name} ${c.model} ${c.generation}`}
                   >
-                    <SmartImage srcs={c.images} alt={`${c.model} ${c.generation}`} className="h-full w-full object-contain bg-white p-1" />
+                    <SmartImage srcs={[c.cover]} alt={`${c.model} ${c.generation}`} className="h-full w-full object-contain bg-white p-1" />
                   </button>
                 );
               })}

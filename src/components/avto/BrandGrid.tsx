@@ -30,7 +30,7 @@ export function BrandGrid() {
             className="group surface relative aspect-[4/5] overflow-hidden bg-white text-left transition-all hover:-translate-y-1 hover:border-primary/60"
           >
             <SmartImage
-              srcs={hero.images}
+              srcs={[hero.cover]}
               alt={`${b.name} ${hero.model} ${hero.generation}`}
               className="absolute inset-0 h-full w-full object-contain bg-white p-3 transition-transform duration-500 group-hover:scale-[1.03]"
             />

@@ -163,9 +163,11 @@ const STUDIO_COVER: Record<string, string> = {
   "audi-a6-c8": "/images/plate-cars/audi-a6.webp",
   "porsche-992": "/images/plate-cars/porsche-911.webp",
   "porsche-cayenne": "/images/plate-cars/porsche-cayenne.webp",
+  "bmw-i5": "https://images.pexels.com/photos/20200900/pexels-photo-20200900.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
 };
 
 /** Front-facing photos are preferred for catalog covers. */
+const DIRECT_FRONT_COVER = /(^|[_\s-])(front|frontal|frontansicht|frontview|vorne|head[-_ ]?on)([_\s.-]|$)/i;
 const FRONT_COVER = /(front|frontal|frontansicht|frontview|vorne|head[-_ ]?on)/i;
 const NON_COVER = /(rear|heck|back|interior|innen|cockpit|dashboard|seat|hud|side|profile)/i;
 
@@ -181,6 +183,7 @@ export const CARS: Car[] = RAW.map((raw) => {
   const images = studio ? [studio, ...base] : base;
   const fileName = (url: string) => decodeURIComponent(url.split("/").pop() ?? "");
   const cover = studio
+    ?? images.find((u) => DIRECT_FRONT_COVER.test(fileName(u)) && !/(left|right)/i.test(fileName(u)))
     ?? images.find((u) => FRONT_COVER.test(fileName(u)))
     ?? images.find((u) => !NON_COVER.test(fileName(u)))
     ?? images[0]

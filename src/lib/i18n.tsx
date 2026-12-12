@@ -21,6 +21,7 @@ const DICT: Record<string, [en: string, ru: string]> = {
     "Информационный и технический каталог-энциклопедия. Показатели приблизительны и зависят от версии.",
   ],
   "Fotolar: Wikimedia Commons": ["Photos: Wikimedia Commons", "Фото: Wikimedia Commons"],
+  "Fotolar: Wikimedia Commons və Pexels": ["Photos: Wikimedia Commons and Pexels", "Фото: Wikimedia Commons и Pexels"],
   "Müqayisəyə bax": ["View comparison", "К сравнению"],
   "Maksimum {n} avtomobil müqayisə etmək olar": ["You can compare up to {n} cars", "Можно сравнить не более {n} авто"],
   "Yenisini əlavə etmək üçün birini çıxarın.": ["Remove one to add another.", "Удалите одно, чтобы добавить новое."],

@@ -106,7 +106,7 @@ export function CarDetail({ car }: { car: Car }) {
           ))}
         </div>
       </div>
-      <p className="mt-2 text-[11px] text-muted-foreground">{t("Fotolar: Wikimedia Commons")}</p>
+      <p className="mt-2 text-[11px] text-muted-foreground">{t("Fotolar: Wikimedia Commons və Pexels")}</p>
 
       {/* Title + quick facts */}
       <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
