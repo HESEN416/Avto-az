@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, GitCompareArrows, History } from "lucide-react";
+import { ArrowLeft, Check, GitCompareArrows, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BRAND_BY_ID } from "@/data/brands";
 import { CARS, type Car } from "@/data/cars";
@@ -11,21 +11,18 @@ import { SmartImage } from "./SmartImage";
 import { CarCard } from "./CarCard";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
-import { PHOTO_VIEWS, photosForView, type PhotoView } from "@/lib/gallery";
 
 export function CarDetail({ car }: { car: Car }) {
   const { compareIds, toggle } = useAvtoStore();
   const { t, tv, lang } = useT();
   const compared = compareIds.includes(car.id);
   const [index, setIndex] = useState(0);
-  const [view, setView] = useState<PhotoView | "all">("all");
-  const selected = view === "all" ? { images: car.images, available: true } : photosForView(car.images, view, car.cover);
-  const gallery = selected.images;
+  const gallery = car.cover ? [car.cover] : [];
   const total = gallery.length;
   const brand = BRAND_BY_ID[car.brand];
   const title = `${brand.name} ${car.model} ${car.generation}`;
 
-  useEffect(() => { setIndex(0); setView("all"); }, [car.id]);
+  useEffect(() => { setIndex(0); }, [car.id]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -37,8 +34,6 @@ export function CarDetail({ car }: { car: Car }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [total]);
 
-  // Current photo first; the remaining candidates are real alternate photos.
-  const rotated = [...gallery.slice(index), ...gallery.slice(0, index), ...car.images];
   const siblings = CARS.filter((c) => c.brand === car.brand && c.id !== car.id)
     .sort((a, b) => Number(b.model === car.model) - Number(a.model === car.model))
     .slice(0, 4);
@@ -52,40 +47,15 @@ export function CarDetail({ car }: { car: Car }) {
       </Button>
 
       {/* Gallery */}
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={t("Rakurs")}>
-        <Button variant="chip" size="sm" data-active={view === "all"} aria-pressed={view === "all"} onClick={() => { setView("all"); setIndex(0); }}>{t("Bütün fotolar")}</Button>
-        {PHOTO_VIEWS.map(([id, label]) => (
-          <Button key={id} variant="chip" size="sm" data-active={view === id} aria-pressed={view === id} onClick={() => { setView(id); setIndex(0); }}>{t(label)}</Button>
-        ))}
-      </div>
-      {!selected.available && <p className="mt-3 text-sm text-muted-foreground" role="status">{t("Bu rakursun ayrıca fotosu yoxdur. Həmin modelin real arxiv fotosu göstərilir.")}</p>}
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_120px]">
         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-white">
           <SmartImage
             key={`${car.id}-${index}`}
-            srcs={rotated}
-            alt={`${title} — ${view === "all" ? t("Bütün fotolar") : t(PHOTO_VIEWS.find(([id]) => id === view)?.[1] ?? "Digər detallar")} — ${index + 1}`}
+            srcs={gallery}
+            alt={`${title} — ${t("Ön görünüş")}`}
             loading="eager"
             className="h-full w-full object-contain bg-white p-2 animate-in fade-in duration-300"
           />
-          {total > 1 && (
-            <>
-              <button
-                onClick={() => setIndex((i) => (i - 1 + total) % total)}
-                className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 backdrop-blur transition hover:bg-background"
-                aria-label={t("Əvvəlki foto")}
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                onClick={() => setIndex((i) => (i + 1) % total)}
-                className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 backdrop-blur transition hover:bg-background"
-                aria-label={t("Növbəti foto")}
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </>
-          )}
           <span className="absolute bottom-3 right-3 rounded-md bg-background/80 px-2 py-0.5 font-mono text-xs backdrop-blur">
             {index + 1} / {total}
           </span>
@@ -101,7 +71,7 @@ export function CarDetail({ car }: { car: Car }) {
               )}
               aria-label={t("Foto {n}", { n: i + 1 })}
             >
-              <SmartImage srcs={[src, ...car.images.filter((s) => s !== src)]} alt={`${title} — kiçik foto ${i + 1}`} className="h-full w-full object-contain bg-white p-1" />
+              <SmartImage srcs={[src]} alt={`${title} — ${t("Ön görünüş")}`} className="h-full w-full object-contain bg-white p-1" />
             </Button>
           ))}
         </div>

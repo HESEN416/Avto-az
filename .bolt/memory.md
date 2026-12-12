@@ -15,21 +15,21 @@
 
 - Arzu olunan görünüş: saf ağ (#FFFFFF) zəmin, real, düz öndən çəkilmiş (front-facing) stüdiyo avtomobil fotoları, təbii kölgələr.
 - Qadağan: `fallback-car.jpg`, bütün süni/tünd/placeholder/arxa görünüşlü avtomobil görselləri, tünd foto overlay-lər, şəkillər üzərində `object-cover` kəsmə və `bg-muted` fonlar (müqayisə kartı daxil), səhifə fonunda dekorativ gradientlər.
-- Şəkillər tam görünən rejimdə (cover əvəzinə) göstərilir; "Kvadrat / 2 qat" düyməsi ilə alt/sağ-alt rozet çakışmaması nəzərə alınmalıdır (alt boşluq və müqayisə düyməsinin yerləşimi düzəldilib).
+- Şəkillər tam görünən rejimdə (cover əvəzinə) göstərilir; "Kvadrat / 2 qat" düyməsi ilə rozet çakışmaması nəzərə alınmalıdır (alt boşluq və müqayisə düyməsinin yerləşimi düzəldilib).
+- Avtomobil şəkilləri yalnız tək ön (front-facing) görünüşdə göstərilir: kataloq, ana səhifə, markalar, müqayisə və detail səhifəsində qalereya çoxrakurslu (arxa/yan/salon) şəkillər göstərmir; thumbnail keçid blokları çıxarılıb.
 - Əsas strukturlar: `src/`, `public/`, `package.json`, `styles.css` (rəng palitrası burada).
 
 ## Decisions, constraints & rationale
 
 - Görsel yolları `src/data/plate-cars.ts` və əlaqəli data/komponent fayllarında `public/images/` altındakı real, mövcud fayllarla birebir uyğunlaşdırılmalıdır; kırık/əksək görsel qalmamalıdır.
-- `public/images` daxilində 76 avtomobil modeli üçün real stüdiyo şəkilləri yoxdur (yalnız `fallback-car.jpg` var) — modelə uyğun şəkil paketi istifadçi tərəfindən təmin olunmalıdır və ya marka/bədən tipinə uyğun stock şəkillər (məs. Pexels) istifadə oluna bilər; stock variantında dəqiq nəsil/model uyğunluğu zəmanətli deyil.
-- İstifadçi nümunə şəkillər göndərib; onları bütün modellərə tətbiq etmək uyğunsuzluq yaradacağı üçün qəbul edilməyib — hər modelə uyğun fərqli şəkillər lazımdır.
-- "Öz nömrəm" səhifəsinin köhnə asset şəkil yolları saxlanılıb (müvafiq bəzi fayllar `public/images`-də mövcuddur).
+- Kataloqda bütün 76 avtomobil üçün modelə uyğun ön görünüş foto seçilib; köhnə/arxa rakurs arxiv şəkilləri data daxilində saxlanılıb (qoruma qaydalarını pozmamaq üçün silinməyib).
+- "Öz nömrəm" səhifəsinin köhnə asset şəkil yolları saxlanılıb (müvafiq fayllar `public/images`-də mövcuddur).
 - Yalnız layihənin normal açılması üçün lazımi asılılıq və yolları yoxlamaq icazəlidir; artıq faylların silinməsi və yenidən yazılması qadağandır.
 - npm daxili xətalar səbəbindən layihənin öz lock faylından istifadə üstünlüklüdür.
-- Testlər (4 fayl, 24 test) keçən vəziyyətdədir — dəyişikliklərdən sonra build + test yoxlamaq praktikadır.
+- Dəyişikliklərdən sonra build + tip yoxlaması + testlər (4 fayl, 24 test) keçirilir; son yoxlamalar uğurludur.
 
 ## Open questions & assumptions
 
-- İstifadçi modelə uyğun real stüdiyo şəkil paketi təmin edəcək, yoxsa stock şəkillərlə (dəqiq model uyğunluğu olmadan) razılaşacaq — gözləmədədir.
+- Şəkil mənbəyi sualı əvvəllər açıq idi (istifadəçi paketi vs stock şəkillər); hazırda ön görünüşlər modelə uyğun quraşdırılıb, lakin şəkillərin real model dəqiqliyi təsdiqlənməyib.
 - `public/images`-də çatışmayan real avtomobil fotolarının sonradan istifadəçi tərəfindən əlavə olunub-olunmayacağı bəlli deyil.
 - Testlərin məzmunu və əhatə dairəsi hələ incələnməyib.
