@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, GitCompareArrows, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,30 +9,15 @@ import { SPEC_GROUPS } from "@/lib/specs";
 import { useAvtoStore } from "@/lib/avto-store";
 import { SmartImage } from "./SmartImage";
 import { CarCard } from "./CarCard";
-import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 
 export function CarDetail({ car }: { car: Car }) {
   const { compareIds, toggle } = useAvtoStore();
   const { t, tv, lang } = useT();
   const compared = compareIds.includes(car.id);
-  const [index, setIndex] = useState(0);
   const gallery = car.cover ? [car.cover] : [];
-  const total = gallery.length;
   const brand = BRAND_BY_ID[car.brand];
   const title = `${brand.name} ${car.model} ${car.generation}`;
-
-  useEffect(() => { setIndex(0); }, [car.id]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (!total || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === "ArrowRight") setIndex((i) => (i + 1) % total);
-      if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + total) % total);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [total]);
 
   const siblings = CARS.filter((c) => c.brand === car.brand && c.id !== car.id)
     .sort((a, b) => Number(b.model === car.model) - Number(a.model === car.model))
@@ -50,30 +35,14 @@ export function CarDetail({ car }: { car: Car }) {
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_120px]">
         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-white">
           <SmartImage
-            key={`${car.id}-${index}`}
             srcs={gallery}
             alt={`${title} — ${t("Ön görünüş")}`}
             loading="eager"
             className="h-full w-full object-contain bg-white p-2 animate-in fade-in duration-300"
           />
           <span className="absolute bottom-3 right-3 rounded-md bg-background/80 px-2 py-0.5 font-mono text-xs backdrop-blur">
-            {index + 1} / {total}
+            {t("Ön görünüş")}
           </span>
-        </div>
-        <div className="grid grid-cols-4 gap-2 sm:grid-cols-8 lg:max-h-[min(56vw,640px)] lg:grid-cols-1 lg:overflow-y-auto lg:pr-1 scrollbar-thin">
-          {gallery.map((src, i) => (
-            <Button variant="ghost"
-              key={src}
-              onClick={() => setIndex(i)}
-              className={cn(
-                "h-auto aspect-[4/3] overflow-hidden rounded-md border-2 p-0 transition",
-                i === index ? "border-primary" : "border-transparent opacity-60 hover:opacity-100",
-              )}
-              aria-label={t("Foto {n}", { n: i + 1 })}
-            >
-              <SmartImage srcs={[src]} alt={`${title} — ${t("Ön görünüş")}`} className="h-full w-full object-contain bg-white p-1" />
-            </Button>
-          ))}
         </div>
       </div>
       <p className="mt-2 text-[11px] text-muted-foreground">{t("Fotolar: Wikimedia Commons və Pexels")}</p>
