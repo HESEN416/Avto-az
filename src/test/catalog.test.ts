@@ -27,7 +27,7 @@ describe("catalog rules", () => {
     expect(toggleCompare(four, "e")).toEqual({ ids: four, rejected: true });
   });
 
-  it("every car has at least 6 photos for the gallery", () => {
-    expect(CARS.filter((c) => c.images.length < 6).map((c) => c.id)).toEqual([]);
+  it("every car has exactly one matching front photo", () => {
+    expect(CARS.every((c) => c.images.length === 1 && c.images[0] === c.cover)).toBe(true);
   });
 });

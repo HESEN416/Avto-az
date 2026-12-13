@@ -188,8 +188,8 @@ export const CARS: Car[] = RAW.map((raw) => {
     ?? images.find((u) => !NON_COVER.test(fileName(u)))
     ?? images[0]
     ?? "";
-  const ordered = cover ? [cover, ...images.filter((u) => u !== cover)] : images;
-  return { ...raw, images: ordered, cover };
+  const catalogImage = cover ? [cover] : [];
+  return { ...raw, images: catalogImage, cover };
 });
 
 export const CAR_BY_ID: Record<string, Car> = Object.fromEntries(CARS.map((c) => [c.id, c]));
