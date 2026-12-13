@@ -16,17 +16,18 @@
 - Arzu olunan görünüş: saf ağ (#FFFFFF) zəmin, real, düz öndən çəkilmiş (front-facing) stüdiyo avtomobil fotoları, təbii kölgələr.
 - Qadağan: `fallback-car.jpg`, bütün süni/tünd/placeholder/arxa görünüşlü avtomobil görselləri, tünd foto overlay-lər, şəkillər üzərində `object-cover` kəsmə və `bg-muted` fonlar (müqayisə kartı daxil), səhifə fonunda dekorativ gradientlər.
 - Şəkillər tam görünən rejimdə (cover əvəzinə) göstərilir; "Kvadrat / 2 qat" düyməsi ilə rozet çakışmaması nəzərə alınmalıdır (alt boşluq və müqayisə düyməsinin yerləşimi düzəldilib).
-- Avtomobil şəkilləri yalnız tək ön (front-facing) görünüşdə göstərilir: kataloq, ana səhifə, markalar, müqayisə və detail səhifəsində qalereya çoxrakurslu (arxa/yan/salon) şəkillər göstərmir; thumbnail keçid blokları çıxarılıb.
+- Kataloqda hər avtomobil üçün yalnız modelə uyğun tək ön (front-facing) foto göstərilir; arxa, yan, salon və digər çoxrakurslu şəkillər kataloqdan tamamilə silinib. Thumbnail/qalereya keçid blokları çıxarılıb; kataloqda foto sayı etiketi "8 foto" → "Ön görünüş" olaraq dəyişdirilib.
 - Əsas strukturlar: `src/`, `public/`, `package.json`, `styles.css` (rəng palitrası burada).
 
 ## Decisions, constraints & rationale
 
 - Görsel yolları `src/data/plate-cars.ts` və əlaqəli data/komponent fayllarında `public/images/` altındakı real, mövcud fayllarla birebir uyğunlaşdırılmalıdır; kırık/əksək görsel qalmamalıdır.
-- Kataloqda bütün 76 avtomobil üçün modelə uyğun ön görünüş foto seçilib; köhnə/arxa rakurs arxiv şəkilləri data daxilində saxlanılıb (qoruma qaydalarını pozmamaq üçün silinməyib).
+- Kataloqda bütün 76 avtomobil üçün modelə uyğun ön görünüş foto seçilib; kataloq kontekstində lazımsız (arxa/yan/salon) şəkillər istifadədən çıxarılıb — köhnə arxiv şəkilləri data daxilində qorunub (silinmə qadağası pozmamaq şərti ilə).
 - "Öz nömrəm" səhifəsinin köhnə asset şəkil yolları saxlanılıb (müvafiq fayllar `public/images`-də mövcuddur).
 - Yalnız layihənin normal açılması üçün lazımi asılılıq və yolları yoxlamaq icazəlidir; artıq faylların silinməsi və yenidən yazılması qadağandır.
 - npm daxili xətalar səbəbindən layihənin öz lock faylından istifadə üstünlüklüdür.
 - Dəyişikliklərdən sonra build + tip yoxlaması + testlər (4 fayl, 24 test) keçirilir; son yoxlamalar uğurludur.
+- Preview-də köhnə kontent görünərsə, istifadəçiyə preview pəncərəsini yeniləmək/yenidən başlatmaq tövsiyə olunur.
 
 ## Open questions & assumptions
 
