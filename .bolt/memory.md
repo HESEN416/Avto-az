@@ -2,10 +2,9 @@
 
 ## Product intent & audience
 
-- "Avto.az" adlı mövcud avtomobil kataloq saytı (vite-react).
-- Mövcud layihə olduğu kimi saxlanmalıdır — sıfırdan yazmaq qadağandır; səhifə quruluşu, rotalar və işlək komponentlər qorunmalıdır.
+- "Avto.az" — mövcud avtomobil kataloq saytı (vite-react). Layihə olduğu kimi saxlanmalıdır; sıfırdan yazmaq, səhifə quruluşunu/rotaları/işlək komponentləri pozmamaq.
 - Əsas səhifələr: ana səhifə, kataloq, markalar, müqayisə, "öz nömrəm" (nömrə konstruktoru).
-- "Öz nömrəm" səhifəsinin şəkil təyinat məntiqi dəyişikliklərdən kənarda saxlanılır — yalnız kataloq/markalar/ana səhifə şəkillərinə toxunulur (model əlaqələri ayrıca qorunur).
+- "Öz nömrəm" səhifəsinin şəkil təyinat məntiqi və köhnə asset yolları dəyişikliklərdən kənardır — yalnız kataloq/markalar/ana səhifə şəkillərinə toxunulur.
 
 ## Brand personality & voice
 
@@ -13,25 +12,26 @@
 
 ## Visual design & UX direction
 
-- Vizual standart: təmiz ağ (#FFFFFF) fonlu, düz öndən çəkilmiş (front-facing) real stüdiyo avtomobil fotoları, təbii kölgələr; kənar mənzərə, qarışıq fon, AI görüntü, su nişanı qadağandır.
-- Qadağan: `fallback-car.jpg` (layihədən tam təmizlənib), bütün süni/tünd/placeholder/arxa görünüşlü görsellər, tünd foto overlay-lər, `object-cover` kəsmə və `bg-muted` fonlar (müqayisə kartı daxil), səhifə fonunda dekorativ gradientlər, hər modelə eyni fallback şəklinin düşməsi.
-- Ehtiyat (fallback) şəkil məntiqi tamamilə silinib — ehtiyat şəkil heç vaxt modelin əsas fotosunu əvəz etmir.
-- Şəkillər tam görünən rejimdə göstərilir; "Kvadrat / 2 qat" rozet çakışması düzəldilib (alt boşluq və müqayisə düyməsinin yerləşimi).
-- Kataloqda hər avtomobil üçün yalnız modelə uyğun tək ön foto; arxa/yan/salon çoxrakurslu şəkillər kataloqdan silinib, thumbnail/qalereya keçidləri çıxarılıb, foto etiketi "Ön görünüş"dir.
+- Vizual standart: təmiz ağ (#FFFFFF) fonlu, düz öndən çəkilmiş real stüdiyo avtomobil fotoları, təbii kölgələr; kənar mənzərə, qarışıq fon, AI görüntü, su nişanı qadağandır.
+- Qadağan: `fallback-car.jpg` (tam təmizlənib), bütün süni/tünd/placeholder/arxa görünüşlü görsellər, tünd overlay-lər, `object-cover` kəsmə və `bg-muted` fonlar (müqayisə kartı daxil), fon gradientləri, bütün modellərə eyni fallback şəkli.
+- Ehtiyat (fallback) şəkil məntiqi tamamilə silinib; ehtiyat şəkil modelin əsas fotosunu heç vaxt əvəz etmir.
+- Şəkillər tam görünən rejimdə göstərilir; "Kvadrat / 2 qat" rozet çakışması düzəldilib.
+- Kataloqda hər avtomobil üçün yalnız modelə uyğun tək ön foto; çoxrakurslu şəkillər və thumbnail/qalereya keçidləri çıxarılıb, foto etiketi "Ön görünüş".
 - Əsas strukturlar: `src/`, `public/`, `package.json`, `styles.css` (rəng palitrası burada).
 
 ## Decisions, constraints & rationale
 
-- Şəkil yolları `src/data/plate-cars.ts`, `src/assets/plate-cars/` və `public/images/plate-cars/` ilə birebir uyğunlaşdırılmalıdır; model seçiləndə həmin modelin öz ağ fonlu ön görünüşü yüklənməlidir, kırık/əksək görsel qalmamalıdır, build-də şəkil problemi olmamalıdır.
-- Kataloqun bütün 76 avtomobili üçün modelə uyğun ön görünüş seçilib; lazımsız şəkillər istifadədən çıxarılıb, köhnə arxiv şəkilləri data daxilində qorunub (silinmə qadağası pozmamaq şərti ilə).
-- "Öz nömrəm" səhifəsinin köhnə asset şəkil yolları saxlanılıb.
-- Yalnız layihənin açılması üçün lazımi asılılıq/yol yoxlamasına icazə var; artıq faylların silinməsi və yenidən yazılması qadağandır.
+- Şəkil yolları `src/data/plate-cars.ts`, `src/assets/plate-cars/` və `public/images/plate-cars/` ilə birebir uyğun olmalıdır; build-də kırık şəkil qalmamalıdır.
+- Kataloqun 76 avtomobili üçün modelə uyğun ön görünüş prosesi gedir: istifadəçi ZIP arxivlərlə real fotoları hissə-hissə göndərir ("hər dəfə qalanları atacam"); hər partiya modelə uyğunlaşdırılaraq kataloqa bağlanır.
+- Yalnız uyğun modeli olan fotolar bağlanır; uyğun modeli olmayan və ya məzmunu fərqli (adı/modeli uyğun gəlməyən) foto səhv modelə tətbiq edilmir (nümunə: RS6 kataloqda yoxdur; "bmw-5-series.jpg" əslində Porsche 911 idi — bağlanmadı).
+- Köhnə arxiv şəkilləri data daxilində qorunur (silinmə qadağası pozmamaq şərti ilə); lazımsız şəkillər istifadədən çıxarılır.
+- Yalnız layihənin açılması üçün lazımlı asılılıq/yol yoxlamasına icazə var; artıq faylların silinməsi/yenidən yazılması qadağandır.
 - npm daxili xətalar səbəbindən layihənin öz lock faylı üstünlüklüdür.
-- Dəyişikliklərdən sonra build + tip yoxlaması + testlər (4 fayl, 24 test) keçirilir; son yoxlamalar uğurludur.
-- Preview-də köhnə kontent görünərsə, preview pəncərəsini yeniləmək/yenidən başlatmaq tövsiyə olunur.
+- Dəyişikliklərdən sonra build + tip yoxlaması + testlər (4 fayl, 24 test) keçirilir; preview-də köhnə kontent görünərsə pəncərəni yeniləmək tövsiyə olunur.
+- Son əlavə olunan uyğun fotolar: Audi A4 B9, Audi A6 C8, BMW 5 Series F10.
 
 ## Open questions & assumptions
 
-- Şəkillərin real model dəqiqliyi (hər foto həqiqətən həmin modeldir?) təsdiqlənməyib.
-- `public/images`-də çatışmayan real fotoların sonradan istifadəçi tərəfindən əlavə olunub-olunmayacağı bəlli deyil.
-- Testlərin məzmunu və əhatə dairəsi hələ incələnməyib.
+- Şəkillərin real model dəqiqliyi hər partiyada manual yoxlanılır; bütün 76 modelin real fotosu hələ yığılmayıb (istifadəçi hissəli ZIP-lərlə davam edəcək).
+- `public/images`-də çatışmayan real fotoların tam təminatı hələ açıqdır.
+- Testlərin məzmunu və əhatə dairəsi incələnməyib.

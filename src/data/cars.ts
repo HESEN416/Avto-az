@@ -155,12 +155,13 @@ const IMAGES = carImages as Record<string, string[]>;
 
 /** White-studio front views (public/images/plate-cars) for models with a verified match. */
 const STUDIO_COVER: Record<string, string> = {
+  "bmw-f10": "/images/plate-cars/bmw-535d-front.jpg",
   "bmw-g30": "/images/plate-cars/bmw-535d.webp",
   "mb-w214": "/images/plate-cars/merc-e-amg.webp",
   "mb-w223": "/images/plate-cars/merc-s.webp",
   "mb-w206": "/images/plate-cars/merc-c.webp",
-  "audi-a4-b9": "/images/plate-cars/audi-a4.webp",
-  "audi-a6-c8": "/images/plate-cars/audi-a6.webp",
+  "audi-a4-b9": "/images/plate-cars/audi-a4.jpg",
+  "audi-a6-c8": "/images/plate-cars/audi-a6.jpg",
   "porsche-992": "/images/plate-cars/porsche-911.webp",
   "porsche-cayenne": "/images/plate-cars/porsche-cayenne.webp",
   "bmw-i5": "https://images.pexels.com/photos/20200900/pexels-photo-20200900.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
