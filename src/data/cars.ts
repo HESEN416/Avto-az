@@ -186,7 +186,6 @@ export const CARS: Car[] = RAW.map((raw) => {
     ?? images.find((u) => DIRECT_FRONT_COVER.test(fileName(u)) && !/(left|right)/i.test(fileName(u)))
     ?? images.find((u) => FRONT_COVER.test(fileName(u)))
     ?? images.find((u) => !NON_COVER.test(fileName(u)))
-    ?? images[0]
     ?? "";
   const catalogImage = cover ? [cover] : [];
   return { ...raw, images: catalogImage, cover };

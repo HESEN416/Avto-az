@@ -11,9 +11,9 @@ describe("real photo gallery selection", () => {
     expect(photosForView(["BMW_front.jpg", "BMW_rear.jpg"], "rear", "BMW_front.jpg"))
       .toEqual({ images: ["BMW_rear.jpg"], available: true });
   });
-  it("a missing angle falls back to the same model, not invented detail imagery", () => {
+  it("a missing angle does not replace the main photo with another view", () => {
     expect(photosForView(["BMW_front.jpg", "BMW_rear.jpg"], "engine", "BMW_front.jpg"))
-      .toEqual({ images: ["BMW_front.jpg", "BMW_rear.jpg"], available: false });
+      .toEqual({ images: [], available: false });
   });
   it("does not label an unknown camera angle as a front view", () => {
     expect(photoView("https://example.com/BMW_IMG_1234.jpg")).toBe("details");

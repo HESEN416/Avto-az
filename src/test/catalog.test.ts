@@ -27,7 +27,7 @@ describe("catalog rules", () => {
     expect(toggleCompare(four, "e")).toEqual({ ids: four, rejected: true });
   });
 
-  it("every car has exactly one matching front photo", () => {
-    expect(CARS.every((c) => c.images.length === 1 && c.images[0] === c.cover)).toBe(true);
+  it("every car has exactly one matching front photo without a fallback asset", () => {
+    expect(CARS.every((c) => c.images.length === 1 && c.images[0] === c.cover && !/fallback-car|placeholder/i.test(c.cover))).toBe(true);
   });
 });

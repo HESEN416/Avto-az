@@ -24,6 +24,5 @@ export function photoView(url: string): PhotoView {
 
 export function photosForView(images: string[], view: PhotoView, cover: string) {
   const matched = images.filter((url) => photoView(url) === view);
-  const fallback = [cover, ...images].filter((url, i, list) => Boolean(url) && list.indexOf(url) === i);
-  return { images: matched.length ? matched : fallback, available: matched.length > 0 };
+  return { images: matched, available: matched.length > 0 };
 }
