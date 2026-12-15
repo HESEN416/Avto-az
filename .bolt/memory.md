@@ -23,12 +23,12 @@
 
 - Şəkil yolları `src/data/plate-cars.ts`, `src/assets/plate-cars/` və `public/images/plate-cars/` ilə birebir uyğun olmalıdır; build-də kırık şəkil qalmamalıdır.
 - Kataloqun 76 avtomobili üçün modelə uyğun ön görünüş prosesi gedir: istifadəçi ZIP arxivlərlə real fotoları hissə-hissə göndərir ("hər dəfə qalanları atacam"); hər partiya modelə uyğunlaşdırılaraq kataloqa bağlanır.
-- Yalnız uyğun modeli olan fotolar bağlanır; uyğun modeli olmayan və ya məzmunu fərqli (adı/modeli uyğun gəlməyən) foto səhv modelə tətbiq edilmir (nümunə: RS6 kataloqda yoxdur; "bmw-5-series.jpg" əslində Porsche 911 idi — bağlanmadı).
+- Yalnız uyğun modeli olan, düz ön görünüşlü fotolar bağlanır; uyğun modeli olmayan və ya məzmunu fərqli foto səhv modelə tətbiq edilmir (nümunə: RS6 kataloqda yoxdur; "bmw-5-series.jpg" əslində Porsche 911 idi — bağlanmadı).
+- Son bağlanan partiyalar: Audi A4 B9, Audi A6 C8, BMW 5 Series F10; Mercedes W140, G463, W123, W124, W211 (hamısı düz ön görünüşlü, ağ fonlu).
 - Köhnə arxiv şəkilləri data daxilində qorunur (silinmə qadağası pozmamaq şərti ilə); lazımsız şəkillər istifadədən çıxarılır.
 - Yalnız layihənin açılması üçün lazımlı asılılıq/yol yoxlamasına icazə var; artıq faylların silinməsi/yenidən yazılması qadağandır.
 - npm daxili xətalar səbəbindən layihənin öz lock faylı üstünlüklüdür.
 - Dəyişikliklərdən sonra build + tip yoxlaması + testlər (4 fayl, 24 test) keçirilir; preview-də köhnə kontent görünərsə pəncərəni yeniləmək tövsiyə olunur.
-- Son əlavə olunan uyğun fotolar: Audi A4 B9, Audi A6 C8, BMW 5 Series F10.
 
 ## Open questions & assumptions
 
