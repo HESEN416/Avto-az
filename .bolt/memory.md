@@ -21,10 +21,12 @@
 
 ## Decisions, constraints & rationale
 
-- Şəkil yolları `src/data/plate-cars.ts`, `src/assets/plate-cars/` və `public/images/plate-cars/` ilə birebir uyğun olmalıdır; build-də kırık şəkil qalmamalıdır.
-- Kataloqun 76 avtomobili üçün modelə uyğun ön görünüş prosesi gedir: istifadəçi ZIP arxivlərlə real fotoları hissə-hissə göndərir; hər partiya modelə uyğunlaşdırılaraq kataloqa bağlanır.
+- Şəkil yolları `src/data/plate-cars.ts`, `src/assets/plate-cars/` və `public/images/plate-cars/` ilə birebir uyğun olmalıdır; build-də kırık şəkil qalmamalıdır. Boşluqlu fayl adları `%20` ilə referans edilir.
+- Kataloqun avtomobilləri üçün modelə uyğun ön görünüş prosesi gedir: istifadəçi ZIP arxivlərlə real fotoları hissə-hissə göndərir; hər partiya modelə uyğunlaşdırılaraq kataloqa bağlanır.
 - Yalnız uyğun modeli olan, düz ön görünüşlü fotolar bağlanır; uyğun modeli olmayan və ya məzmunu fərqli foto səhv modelə tətbiq edilmir (nümunə: RS6 kataloqda yoxdur; "bmw-5-series.jpg" əslində Porsche 911 idi — bağlanmadı).
-- Son bağlanan partiyalar: Audi A4 B9, Audi A6 C8, BMW 5 Series F10; Mercedes W140, G463, W123, W124, W211; BMW 5 Series E34, BMW 3 Series E30, BMW 5 Series E39, BMW i5 G60, BMW 3 Series E46 (hamısı düz ön görünüşlü, ağ fonlu).
+- Bağlanmış modellər: Audi A4 B9, Audi A6 C8, BMW 5 Series F10/E34/E39/G60(düəl)/F10, i5 G60, 3 Series E30/E46/G20, Mercedes W140/G463/W123/W124/W211 (hamısı düz ön görünüşlü, ağ fonlu).
+- G30 (düzəlişli "copy" versiya), G20 (ilk bağlanma), i5 G60 yeni foto, E34 düzəlişli "copy" versiya ilə əvəz edildi.
+- Kataloqda 5 Series G60 dublikatı aradan qaldırılıb: benzinli 5 Series G60 520i çıxarıldı, elektrikli i5 G60 saxlanılıb — kataloqda tək G60 var.
 - Köhnə arxiv şəkilləri data daxilində qorunur (silinmə qadağası pozmamaq şərti ilə); lazımsız şəkillər istifadədən çıxarılır.
 - Yalnız layihənin açılması üçün lazımlı asılılıq/yol yoxlamasına icazə var; artıq faylların silinməsi/yenidən yazılması qadağandır.
 - npm daxili xətalar səbəbindən layihənin öz lock faylı üstünlüklüdür.
@@ -33,6 +35,6 @@
 
 ## Open questions & assumptions
 
-- Şəkillərin real model dəqiqliyi hər partiyada manual yoxlanılır; bütün 76 modelin real fotosu hələ yığılmayıb (istifadəçi hissəli ZIP-lərlə davam edəcək).
+- Şəkillərin real model dəqiqliyi hər partiyada manual yoxlanılır; bütün modellərin real fotosu hələ yığılmayıb (istifadəçi hissəli ZIP-lərlə davam edəcək).
 - `public/images`-də çatışmayan real fotoların tam təminatı hələ açıqdır.
 - Testlərin məzmunu və əhatə dairəsi incələnməyib.
