@@ -155,7 +155,11 @@ const IMAGES = carImages as Record<string, string[]>;
 
 /** White-studio front views (public/images/plate-cars) for models with a verified match. */
 const STUDIO_COVER: Record<string, string> = {
+  "bmw-e30": "/images/plate-cars/66ae1bd7-a0bc-4267-93cc-e5dcf0e7045f.webp",
   "bmw-e36": "/images/plate-cars/a10d3d42-6c2b-46a8-9c11-798f2ff6b00a.webp",
+  "bmw-e46": "/images/plate-cars/0db975ab-c650-4e2b-b0d6-ffe77c2b5351.webp",
+  "bmw-e34": "/images/plate-cars/e6a6ff21-5752-403e-b186-0ce1ef4e4d2f.webp",
+  "bmw-e39": "/images/plate-cars/075f45c6-5f9c-452c-a3d6-db86c549c397.webp",
   "bmw-g30": "/images/plate-cars/28939ebf-d797-4a47-b4fe-7310952ebab9.webp",
   "bmw-x5-e53": "/images/plate-cars/ad96d4d4-96d7-4c99-8a6b-8d29fe448dab.webp",
   "bmw-f10": "/images/plate-cars/bmw-535d-front.jpg",
@@ -173,7 +177,7 @@ const STUDIO_COVER: Record<string, string> = {
   "audi-a6-c8": "/images/plate-cars/audi-a6.jpg",
   "porsche-992": "/images/plate-cars/porsche-911.webp",
   "porsche-cayenne": "/images/plate-cars/porsche-cayenne.webp",
-  "bmw-i5": "https://images.pexels.com/photos/20200900/pexels-photo-20200900.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+  "bmw-i5": "/images/plate-cars/0203bce5-6ab9-4658-8ff0-28d92a9bae3e.webp",
 };
 
 /** Front-facing photos are preferred for catalog covers. */
