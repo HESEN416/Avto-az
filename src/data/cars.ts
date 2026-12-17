@@ -78,7 +78,6 @@ const RAW: Raw[] = [
   { id: "bmw-g30", brand: "bmw", model: "5 Series", generation: "G30", trim: "540i", from: 2017, to: 2023, era: "yeni", body: "Sedan", fuel: "Benzin", engine: "3.0 R6 Turbo (B58)", cc: 2998, hp: 340, nm: 450, acc: 5.1, vmax: 250, cons: 7.3, tank: 68, gearbox: "8 pilləli avtomat (Steptronic)", drive: "Arxa ötürücü", chassis: DW, l: 4936, w: 1868, h: 1479, wb: 2975, kg: 1670, trunk: 530, history: "G30 əvvəlkindən 100 kq-a qədər yüngül oldu və jest idarəetməsi, məsafədən park kimi texnologiyalar gətirdi. 530e plug-in hibrid versiyası da bu nəsildə populyarlaşdı." },
   { id: "bmw-x5-e53", brand: "bmw", model: "X5", generation: "E53", trim: "4.4i", from: 1999, to: 2006, era: "klassik", body: "SUV", fuel: "Benzin", engine: "4.4 V8 (M62B44)", cc: 4398, hp: 286, nm: 440, acc: 7.5, vmax: 207, cons: 13.9, tank: 93, gearbox: "5 pilləli avtomat", drive: "Tam ötürücü (xDrive)", chassis: "Ön: McPherson, arxa: çoxlinkli", l: 4667, w: 1872, h: 1707, wb: 2820, kg: 2170, trunk: 465, history: "E53 BMW-nin ilk SUV-u və “Sport Activity Vehicle” konsepsiyasının başlanğıcıdır. Land Rover ilə əməkdaşlıq dövründə hazırlanıb və asfaltda minik avtomobili kimi idarə olunması ilə seçilirdi." },
   { id: "bmw-x5-g05", brand: "bmw", model: "X5", generation: "G05", trim: "xDrive40i", from: 2018, to: null, era: "yeni", body: "SUV", fuel: "Benzin", engine: "3.0 R6 Turbo + 48V hibrid (B58)", cc: 2998, hp: 381, nm: 540, acc: 5.4, vmax: 250, cons: 8.7, tank: 83, gearbox: "8 pilləli avtomat (Steptronic)", drive: "Tam ötürücü (xDrive)", chassis: "İki oxlu pnevmatik asqı (seçimlə)", l: 4922, w: 2004, h: 1745, wb: 2975, kg: 2185, trunk: 650, history: "Dördüncü nəsil X5 böyük “böyrək” barmaqlığı, lazer faraları və yolsuzluq paketi ilə gəldi. 2023-cü il yenilənməsində yüngül hibrid sistem bütün versiyalara əlavə olundu." },
-  { id: "bmw-i5", brand: "bmw", model: "i5", generation: "G60", trim: "eDrive40", from: 2023, to: null, era: "yeni", body: "Sedan", fuel: "Elektrik", engine: "Elektrik mühərriki (arxa ox)", cc: 0, hp: 340, nm: 400, acc: 6.0, vmax: 193, cons: 16.5, tank: 0, battery: 81.2, range: 582, gearbox: "1 pilləli reduktor", drive: "Arxa ötürücü", chassis: "Ön: ikiqat ling, arxa: pnevmatik çoxlinkli", l: 5060, w: 1900, h: 1505, wb: 2995, kg: 2205, trunk: 490, history: "i5 BMW-nin biznes sedan seqmentindəki ilk tam elektrik modelidir. M60 versiyası 601 at gücü ilə 0–100 km/saatı 3,8 saniyəyə qət edir." },
 
   // ───────────── Audi ─────────────
   { id: "audi-80-b4", brand: "audi", model: "80", generation: "B4", trim: "2.6 E", from: 1991, to: 1996, era: "klassik", body: "Sedan", fuel: "Benzin", engine: "2.6 V6", cc: 2598, hp: 150, nm: 225, acc: 9.7, vmax: 210, cons: 10.5, tank: 66, gearbox: "5 pilləli mexaniki", drive: "Ön ötürücü", chassis: "Ön: McPherson, arxa: torsion tir", l: 4482, w: 1695, h: 1397, wb: 2612, kg: 1300, trunk: 430, history: "B4 Audi 80-in son nəslidir və tam sinklənmiş kuzovu sayəsində korroziyaya qarşı məşhur davamlılığı ilə tanınır. Azərbaycanda “Boçka” ləqəbi ilə hələ də sevilir." },
@@ -157,12 +156,11 @@ const STUDIO_COVER: Record<string, string> = {
   "bmw-e30": "/images/plate-cars/66ae1bd7-a0bc-4267-93cc-e5dcf0e7045f.webp",
   "bmw-e36": "/images/plate-cars/a10d3d42-6c2b-46a8-9c11-798f2ff6b00a.webp",
   "bmw-e46": "/images/plate-cars/0db975ab-c650-4e2b-b0d6-ffe77c2b5351.webp",
-  "bmw-g20": "/images/plate-cars/66a34b32-8d8e-48fe-a576-496c4e51bb47.webp",
+  "bmw-g20": "/images/plate-cars/28939ebf-d797-4a47-b4fe-7310952ebab9%20copy.webp",
   "bmw-e34": "/images/plate-cars/e6a6ff21-5752-403e-b186-0ce1ef4e4d2f%20copy.webp",
+  "bmw-e60": "/images/plate-cars/146bc179-a559-427f-9884-afc0b33c699d.webp",
   "bmw-e39": "/images/plate-cars/075f45c6-5f9c-452c-a3d6-db86c549c397.webp",
-  "bmw-g30": "/images/plate-cars/28939ebf-d797-4a47-b4fe-7310952ebab9%20copy.webp",
   "bmw-x5-e53": "/images/plate-cars/ad96d4d4-96d7-4c99-8a6b-8d29fe448dab.webp",
-  "bmw-i5": "/images/plate-cars/146bc179-a559-427f-9884-afc0b33c699d.webp",
   "mb-w210": "/images/plate-cars/mb-w210.jpg",
   "mb-w204": "/images/plate-cars/mb-w204.jpg",
   "mb-w123": "/images/plate-cars/mb-w123.jpg",
