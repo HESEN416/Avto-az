@@ -62,7 +62,7 @@ function CatalogPage() {
             {t("{n} nəticə", { n: results.length })}
           </span>
           <Select value={sort} onValueChange={(v) => setSort(v as Sort)}>
-            <SelectTrigger className="h-9 w-52 bg-secondary/50" aria-label={t("Sıralama")}>
+            <SelectTrigger className="h-9 w-full bg-secondary/50 sm:w-52" aria-label={t("Sıralama")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

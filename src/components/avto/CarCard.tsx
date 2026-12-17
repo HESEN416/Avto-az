@@ -66,9 +66,9 @@ export function CarCard({ car, compared, onToggleCompare }: Props) {
           </p>
         </Link>
 
-        <dl className="mt-4 grid grid-cols-5 gap-1 border-t border-border pt-3">
+        <dl className="mt-4 grid grid-cols-2 gap-x-2 gap-y-3 border-t border-border pt-3 sm:grid-cols-5 sm:gap-1">
           {specs.map((s) => (
-            <div key={s.label} className="min-w-0 text-center">
+            <div key={s.label} className="min-w-0 text-center last:col-span-2 sm:last:col-span-1">
               <s.icon className="mx-auto h-3.5 w-3.5 text-primary" />
               <dd className="mt-1 truncate font-mono text-[11px] font-semibold">{tv(s.value)}</dd>
               <dt className="truncate text-[10px] text-muted-foreground">{t(s.label)}</dt>

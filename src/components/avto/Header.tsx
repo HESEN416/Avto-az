@@ -69,7 +69,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/75 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-3 px-4 py-2 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Avto.az — ana səhifə">
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-accent text-primary-foreground shadow-glow">
             <CarFront className="h-5 w-5" />
@@ -79,7 +79,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="ml-auto flex items-center gap-0.5 overflow-x-auto scrollbar-thin" aria-label={t("Əsas menyu")}>
+        <nav className="order-3 flex w-full items-center gap-0.5 overflow-x-auto scrollbar-thin sm:order-none sm:ml-auto sm:w-auto" aria-label={t("Əsas menyu")}>
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -96,8 +96,10 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <LangSwitch />
-        <ThemeToggle />
+        <div className="order-2 ml-auto flex shrink-0 items-center gap-2 sm:order-none sm:ml-0">
+          <LangSwitch />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
