@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as KataloqRouteImport } from './routes/kataloq'
 import { Route as MarkalarRouteImport } from './routes/markalar'
 import { Route as MuqayiseRouteImport } from './routes/muqayise'
@@ -19,6 +20,11 @@ import { Route as AvtomobilIdRouteImport } from './routes/avtomobil.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KataloqRoute = KataloqRouteImport.update({
@@ -49,6 +55,7 @@ const AvtomobilIdRoute = AvtomobilIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/kataloq': typeof KataloqRoute
   '/markalar': typeof MarkalarRoute
   '/muqayise': typeof MuqayiseRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/kataloq': typeof KataloqRoute
   '/markalar': typeof MarkalarRoute
   '/muqayise': typeof MuqayiseRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/kataloq': typeof KataloqRoute
   '/markalar': typeof MarkalarRoute
   '/muqayise': typeof MuqayiseRoute
@@ -76,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/kataloq'
     | '/markalar'
     | '/muqayise'
@@ -84,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/kataloq'
     | '/markalar'
     | '/muqayise'
@@ -92,6 +103,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/kataloq'
     | '/markalar'
     | '/muqayise'
@@ -101,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   KataloqRoute: typeof KataloqRoute
   MarkalarRoute: typeof MarkalarRoute
   MuqayiseRoute: typeof MuqayiseRoute
@@ -115,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kataloq': {
@@ -157,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   KataloqRoute: KataloqRoute,
   MarkalarRoute: MarkalarRoute,
   MuqayiseRoute: MuqayiseRoute,
