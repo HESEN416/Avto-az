@@ -1,4 +1,4 @@
-export type CountryId = "az" | "de" | "us" | "tr" | "ae" | "jp" | "uk";
+export type CountryId = "az" | "ru" | "de" | "us" | "tr" | "ae" | "jp" | "uk";
 export const showsAzChip = (country: CountryId, chip: boolean): boolean => country === "az" && chip;
 export type Kind = "digits" | "letters" | "kana" | "word" | "alnum";
 export type Values = Record<string, string>;
@@ -27,8 +27,10 @@ export interface Country {
 }
 
 const L = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const RU_L = "ABCEHKMOPTXY";
 const KANA = "さすせそたちつてとなにぬねのはひふほまみむめもやゆらりるろれわ";
 export const AZ_REGIONS = ["10", "90", "99", "77", "01", "20", "30", "50", "60", "85"];
+export const RU_REGIONS = ["77", "50", "78", "116", "54", "23", "66", "02", "52", "61"];
 export const JP_REGIONS = ["品川", "練馬", "横浜", "大阪", "名古屋", "札幌", "神戸", "京都"];
 export const US_STATES = ["CALIFORNIA", "TEXAS", "FLORIDA", "NEW YORK", "NEVADA", "OHIO"];
 
@@ -58,6 +60,16 @@ export const COUNTRIES: Country[] = [
     main: (v) => `${or(v["region"], "00")} ${or(v["series"], "AA")} ${or(v["number"], "000").padStart(3, "0")}`,
     rows: (v) => [`${or(v["region"], "00")} ${or(v["series"], "AA")}`, or(v["number"], "000").padStart(3, "0")],
     random: (r) => ({ region: pick(r, AZ_REGIONS), series: letters(r, 2), number: String(Math.floor(r() * 999) + 1).padStart(3, "0") }),
+  },
+  {
+    id: "ru",
+    label: "Rusiya (RUS)",
+    fields: [f("letter1", "Birinci hərf", "letters", 1, "A"), f("number", "Rəqəmlər", "digits", 3, "123"), f("letters", "Son hərflər", "letters", 2, "BC"), f("region", "Bölgə kodu", "digits", 3, "77")],
+    defaults: { letter1: "A", number: "123", letters: "BC", region: "77" },
+    top: () => "RUS",
+    main: (v) => `${or(v["letter1"], "A")}${or(v["number"], "123")} ${or(v["letters"], "BC")} ${or(v["region"], "77")}`,
+    rows: (v) => [`${or(v["letter1"], "A")}${or(v["number"], "123")} ${or(v["letters"], "BC")}`, or(v["region"], "77")],
+    random: (r) => ({ letter1: pick(r, RU_L), number: digits(r, 3), letters: Array.from({ length: 2 }, () => pick(r, RU_L)).join(""), region: pick(r, RU_REGIONS) }),
   },
   {
     id: "de",

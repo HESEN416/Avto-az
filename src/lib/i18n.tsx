@@ -224,6 +224,7 @@ const DICT: Record<string, [en: string, ru: string]> = {
   ],
   "Ölkə / Standart": ["Country / Standard", "Страна / Стандарт"],
   "Azərbaycan (AZ)": ["Azerbaijan (AZ)", "Азербайджан (AZ)"],
+  "Rusiya (RUS)": ["Russia (RUS)", "Россия (RUS)"],
   "Almaniya (DE)": ["Germany (DE)", "Германия (DE)"],
   "Böyük Britaniya (UK)": ["United Kingdom (UK)", "Великобритания (UK)"],
   "Bölgə hərfləri": ["Area letters", "Буквы региона"],

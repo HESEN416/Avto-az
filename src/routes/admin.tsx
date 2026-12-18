@@ -18,7 +18,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-const NEW_MODEL_IDS = ["lada-2114", "lada-granta", "lada-priora"];
+const NEW_MODEL_IDS = ["lada-2115", "lada-granta", "lada-priora"];
 
 function AdminPage() {
   const [query, setQuery] = useState("");

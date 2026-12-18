@@ -15,7 +15,7 @@ type Size = "long" | "square";
 // Real-world plate artwork colours (a physical object, not the UI theme).
 const C = {
   ink: "#141414", white: "#ffffff", metal: "#eef0f3", edge: "#d5d9df",
-  euBlue: "#003399", star: "#ffcc00", azBlue: "#00b5e2", azRed: "#ef3340", azGreen: "#509e2f",
+  euBlue: "#003399", star: "#ffcc00", azBlue: "#00b5e2", azRed: "#ef3340", azGreen: "#509e2f", ruBlue: "#2455a4", ruRed: "#d52b1e",
   usRed: "#b3122e", usBlue: "#1d3f8f", jpGreen: "#1f6b3a", aeRed: "#c8102e",
 };
 // Narrow, tall plate lettering; textLength squeezes glyphs so it renders the same in the PNG.
@@ -71,11 +71,13 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
   const long = size === "long";
   const W = long ? 520 : 300, H = long ? 112 : 210;
   const hasBand = country === "az" || country === "de" || country === "tr" || country === "uk";
+  const rightBand = country === "ru";
   const band = hasBand ? (long ? 50 : 58) : 0;
+  const rightBandWidth = rightBand ? (long ? 58 : 72) : 0;
   const border = country === "jp" ? C.jpGreen : C.ink;
   const ink = country === "jp" ? C.jpGreen : C.ink;
   const top = def.top(v);
-  const x0 = 10 + band + (hasBand ? 8 : 6), x1 = W - 16;
+  const x0 = 10 + band + (hasBand ? 8 : 6), x1 = W - 16 - rightBandWidth;
   const cx = (x0 + x1) / 2, avail = x1 - x0;
   const rows = def.rows(v);
 
@@ -104,6 +106,16 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
               <path d={`M${long ? 45.5 : 39} ${long ? 90 : 100}v7M${long ? 40.5 : 34} ${long ? 93.5 : 103.5}h10`} stroke={C.ink} strokeWidth="0.4" />
             </g>
           )}
+        </g>
+      )}
+      {country === "ru" && (
+        <g>
+          <line x1={W - rightBandWidth} y1="8" x2={W - rightBandWidth} y2={H - 8} stroke={C.ink} strokeWidth="1.5" />
+          <rect x={W - rightBandWidth + 8} y={long ? 18 : 36} width={rightBandWidth - 16} height={long ? 22 : 42} fill={C.white} />
+          <rect x={W - rightBandWidth + 8} y={long ? 18 : 36} width={rightBandWidth - 16} height={long ? 7 : 14} fill={C.white} />
+          <rect x={W - rightBandWidth + 8} y={long ? 25 : 50} width={rightBandWidth - 16} height={long ? 7 : 14} fill={C.ruBlue} />
+          <rect x={W - rightBandWidth + 8} y={long ? 32 : 64} width={rightBandWidth - 16} height={long ? 7 : 14} fill={C.ruRed} />
+          <text x={W - rightBandWidth / 2} y={long ? 70 : 126} textAnchor="middle" fontSize={long ? 17 : 21} fontFamily="Arial,sans-serif" fontWeight={700} fill={C.ink}>RUS</text>
         </g>
       )}
       {(country === "de" || country === "tr" || country === "uk") && (
@@ -147,6 +159,8 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
             <AzPlateText text={v["series"] || "AA"} x={215} y={17} width={91} height={79} />
             <AzPlateText text={(v["number"] || "000").padStart(3, "0")} x={345} y={17} width={143} height={79} />
           </g>
+        ) : country === "ru" ? (
+          <Fit x={cx} y={87} w={avail} size={82} text={def.main(v)} font="'Arial Narrow',Arial,sans-serif" weight={700} />
         ) : country === "de" ? (
           <g>
             <Fit x={112} y={87} w={74} size={86} text={v["city"] || "M"} font="'DIN Condensed','Arial Narrow',monospace" weight={500} />
@@ -324,6 +338,7 @@ export function PlateBuilder() {
         </div>
         <p className="text-xs text-muted-foreground">
           {t(country === "az" ? "Format: 2 rəqəm — 2 hərf — 3 rəqəm. Yalnız Latın hərfləri (A–Z)."
+            : country === "ru" ? "Format: A 123 BC 77 — bir hərf, üç rəqəm, iki hərf və bölgə kodu."
             : country === "tr" ? "Format: 34 ABC 123 — il kodu, hərflər və rəqəmlər."
             : country === "de" ? "Format: M AB 1234 — şəhər kodu, möhürlər, hərflər və rəqəmlər."
             : country === "uk" ? "Format: AB12 CDE — 2 hərf, 2 rəqəm və 3 hərf. Ön lövhə ağdır."

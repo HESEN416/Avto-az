@@ -12,7 +12,6 @@ const NAV = [
   { to: "/markalar", label: "Markalar" },
   { to: "/muqayise", label: "Müqayisə" },
   { to: "/oz-nomrem", label: "Öz nömrəm" },
-  { to: "/admin", label: "Admin" },
 ] as const;
 
 function LangSwitch() {
