@@ -4,7 +4,7 @@ import { EMPTY_FILTERS, filterCars, generationsFor, modelsFor, toggleCompare, up
 
 describe("catalog rules", () => {
   it("brand selection limits models to that brand only", () => {
-    expect(modelsFor(CARS, "lada").sort()).toEqual(["Jiquli (Klassika)", "Niva", "Priora", "Vesta"].sort());
+    expect(modelsFor(CARS, "lada").sort()).toEqual(["Granta", "Jiquli (Klassika)", "Niva", "Priora", "Samara", "Vesta"].sort());
   });
 
   it("model selection lists only that model's generations", () => {
