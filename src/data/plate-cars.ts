@@ -18,7 +18,7 @@ export const PLATE_CARS: PlateCar[] = [
   { id: "porsche-911", brand: "Porsche", model: "911 Carrera", body: "sport", src: "/images/plate-cars/porsche-911.webp", plate: [38.04, 55.43, 23.98, 6.61] },
   { id: "porsche-cayenne", brand: "Porsche", model: "Cayenne", body: "suv", src: "/images/plate-cars/porsche-cayenne.webp", plate: [39.2, 62.68, 21.67, 6.16] },
   { id: "hyundai-tucson", brand: "Hyundai", model: "Tucson", body: "suv", src: "/images/plate-cars/hyundai-tucson.webp", plate: [39.1, 57.6, 21.5, 6.2] },
-  { id: "lada-2115", brand: "Lada", model: "Samara VAZ-2115", body: "sedan", src: "/images/plate-cars/lada-2115-front.jpeg", plate: [39, 76, 22, 7] },
-  { id: "lada-granta", brand: "Lada", model: "Granta VAZ-2190", body: "sedan", src: "/images/plate-cars/lada-granta-front.jpeg", plate: [37, 77, 25, 7] },
-  { id: "lada-priora", brand: "Lada", model: "Priora VAZ-2170", body: "sedan", src: "/images/plate-cars/lada-priora-front.jpeg", plate: [39, 76, 22, 7] },
+  { id: "lada-2115", brand: "Lada", model: "Samara VAZ-2115", body: "sedan", src: "/images/plate-cars/lada-2115-front.jpeg", plate: [39, 69, 22, 7] },
+  { id: "lada-granta", brand: "Lada", model: "Granta VAZ-2190", body: "sedan", src: "/images/plate-cars/lada-granta-front.jpeg", plate: [37.5, 70, 25, 7] },
+  { id: "lada-priora", brand: "Lada", model: "Priora VAZ-2170", body: "sedan", src: "/images/plate-cars/lada-priora-front.jpeg", plate: [39, 70, 22, 7] },
 ];
