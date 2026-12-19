@@ -18,7 +18,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-const NEW_MODEL_IDS = ["lada-2115", "lada-granta", "lada-priora"];
+const NEW_MODEL_IDS = ["lada-2115", "lada-granta", "lada-priora", "porsche-911-gt3", "porsche-718-cayman"];
 
 function AdminPage() {
   const [query, setQuery] = useState("");
@@ -49,7 +49,7 @@ function AdminPage() {
               <div>
                 <p className="eyebrow">Model idarəetməsi</p>
                 <h2 className="mt-2 text-xl font-bold">Son əlavə olunan modellər</h2>
-                <p className="mt-2 text-sm text-muted-foreground">Yeni Lada modelləri həm kataloqda, həm də nömrə konstruktorunda aktivdir.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Yeni modellər kataloqda aktivdir; nömrə konstruktorunda yalnız uyğun avtomobil seçimləri göstərilir.</p>
               </div>
               <div className="relative w-full sm:w-56">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

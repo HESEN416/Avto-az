@@ -18,7 +18,7 @@ describe("catalog rules", () => {
 
   it("choosing a brand filters the catalog grid directly to that brand", () => {
     const res = filterCars(CARS, updateFilters(EMPTY_FILTERS, { brand: "porsche" }));
-    expect(res.length).toBe(6);
+    expect(res.length).toBe(8);
     expect(res.every((c) => c.brand === "porsche")).toBe(true);
   });
 
