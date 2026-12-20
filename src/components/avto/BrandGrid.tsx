@@ -34,7 +34,7 @@ export function BrandGrid() {
               alt={`${b.name} ${hero.model} ${hero.generation}`}
               className="absolute inset-0 h-full w-full object-contain bg-white p-3 transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <div className="relative flex h-full flex-col justify-end bg-gradient-to-t from-white via-white/90 to-transparent p-4 pt-32">
+            <div className="absolute inset-x-0 bottom-0 bg-white p-4">
               <span className="font-display text-lg font-bold">{b.name}</span>
               <span className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                 <MapPin className="h-3 w-3" /> {t(b.hq)}, {t(b.country)} · {b.founded}

@@ -9,7 +9,7 @@ const ICONS = [
 
 const CONTACT = [
   { icon: Mail, label: "E-poçt", value: "info@avto.az", href: "mailto:info@avto.az" },
-  { icon: MapPin, label: "Yerləşmə", value: "Bakı, Azərbaycan" },
+  { icon: MapPin, label: "Yerləşmə", value: "Masallı, Azərbaycan" },
   { icon: BadgeCheck, label: "Status", value: "Məlumat və texniki kataloq layihəsi" },
 ];
 
