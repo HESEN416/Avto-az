@@ -191,6 +191,25 @@ const STUDIO_COVER: Record<string, string> = {
   "audi-q7": "/images/plate-cars/catalog-crops/audi-q7.png",
   "audi-etron-gt": "/images/plate-cars/catalog-crops/audi-etron-gt.png",
 
+  "byd-seal": "/images/plate-cars/catalog-crops/byd-seal.png",
+  "byd-han": "/images/plate-cars/catalog-crops/byd-han.png",
+  "byd-tang": "/images/plate-cars/catalog-crops/byd-tang.png",
+  "byd-dolphin": "/images/plate-cars/catalog-crops/byd-dolphin.png",
+  "byd-song-plus": "/images/plate-cars/catalog-crops/byd-song-plus.png",
+
+  "bentley-cgt": "/images/plate-cars/catalog-crops/bentley-cgt.png",
+  "bentley-spur": "/images/plate-cars/catalog-crops/bentley-spur.png",
+  "bentley-bentayga": "/images/plate-cars/catalog-crops/bentley-bentayga.png",
+  "bentley-arnage": "/images/plate-cars/catalog-crops/bentley-arnage.png",
+
+  "volvo-240": "/images/plate-cars/catalog-crops/volvo-240.png",
+  "volvo-740": "/images/plate-cars/catalog-crops/volvo-740.png",
+  "volvo-850": "/images/plate-cars/catalog-crops/volvo-850.png",
+  "volvo-s60": "/images/plate-cars/catalog-crops/volvo-s60.png",
+  "volvo-s90": "/images/plate-cars/catalog-crops/volvo-s90.png",
+  "volvo-xc60": "/images/plate-cars/catalog-crops/volvo-xc60.png",
+  "volvo-xc90": "/images/plate-cars/catalog-crops/volvo-xc90.png",
+
   "vw-golf-mk2": "/images/plate-cars/catalog-crops/vw-golf-mk2.png",
   "vw-golf-mk4": "/images/plate-cars/catalog-crops/vw-golf-mk4.png",
   "vw-golf-mk8": "/images/plate-cars/catalog-crops/vw-golf-mk8.png",
