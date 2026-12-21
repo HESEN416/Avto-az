@@ -38,19 +38,19 @@ export function CarCard({ car, compared, onToggleCompare }: Props) {
           className="h-full w-full object-contain bg-white p-2 transition-transform duration-700 group-hover:scale-[1.02]"
         />
         <div className="absolute left-3 top-3 flex gap-1.5">
-          <span className="rounded-full border border-border bg-white/95 px-2.5 py-0.5 text-[11px] font-medium backdrop-blur">
+          <span className="rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#132238] shadow-sm">
             {t(car.added ? "Yeni" : car.era === "klassik" ? "Klassik" : "Yeni nəsil")}
           </span>
           <span
             className={cn(
               "rounded-full px-2.5 py-0.5 text-[11px] font-medium backdrop-blur",
-              car.fuel === "Elektrik" ? "bg-success/20 text-success" : car.fuel === "Hibrid" ? "bg-warning/20 text-warning" : "border border-border bg-white/95",
+              car.fuel === "Elektrik" ? "border border-success/40 bg-white text-success" : car.fuel === "Hibrid" ? "border border-warning/40 bg-white text-warning" : "border border-slate-300 bg-white text-[#132238]",
             )}
           >
             {t(car.fuel)}
           </span>
         </div>
-        <span className="absolute bottom-3 right-3 rounded-md border border-border bg-white/95 px-2 py-0.5 font-mono text-[11px] backdrop-blur">
+        <span className="absolute bottom-3 right-3 rounded-md border border-slate-300 bg-white px-2 py-0.5 font-mono text-[11px] text-[#132238] shadow-sm">
           {t("Ön görünüş")}
         </span>
       </Link>
