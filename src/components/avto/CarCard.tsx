@@ -27,7 +27,7 @@ export function CarCard({ car, compared, onToggleCompare }: Props) {
   return (
     <article
       className={cn(
-        "group surface flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary/50",
+        "group surface flex flex-col overflow-hidden text-card-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/50",
         compared && "border-primary/70 ring-1 ring-primary/40",
       )}
     >

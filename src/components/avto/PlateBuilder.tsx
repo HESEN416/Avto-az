@@ -91,15 +91,24 @@ function PlateSvg({ country, v, size, chip, label, svgRef, flat = false }: { cou
           <feDropShadow dx="0.8" dy="1.2" stdDeviation="0.5" floodColor="#000" floodOpacity="0.35" />
         </filter>
       </defs>
-      <rect x="1.5" y="1.5" width={W - 3} height={H - 3} rx="9" fill={country === "uk" || country === "tr" || country === "de" ? C.white : "url(#metal)"} stroke={border} strokeWidth={hasBand ? 2 : 3} />
-      {country === "az" && <rect x="5" y="5" width={W - 10} height={H - 10} rx="6" fill="none" stroke={C.ink} strokeWidth="1.3" />}
+      {country === "az" ? (
+        <g>
+          <rect x="1.5" y="1.5" width={W - 3} height={H - 3} rx="10" fill="#111111" stroke="#050505" strokeWidth="3" />
+          <rect x="8" y="8" width={W - 16} height={H - 16} rx="7" fill={C.white} stroke="#aeb4bb" strokeWidth="2" />
+          <rect x="11" y="11" width={W - 22} height={H - 22} rx="5" fill="none" stroke="#f8f9fa" strokeWidth="1.5" />
+        </g>
+      ) : (
+        <rect x="1.5" y="1.5" width={W - 3} height={H - 3} rx="9" fill={country === "uk" || country === "tr" || country === "de" ? C.white : "url(#metal)"} stroke={border} strokeWidth={hasBand ? 2 : 3} />
+      )}
+      {country === "az" && <rect x="5" y="5" width={W - 10} height={H - 10} rx="6" fill="none" stroke="#000000" strokeWidth="1.3" />}
       {!hasBand && <rect x="6" y="6" width={W - 12} height={H - 12} rx="6" fill="none" stroke={border} strokeWidth={country === "jp" ? 3 : 2} />}
 
       {/* Left band */}
       {country === "az" && (
         <g>
           <AzFlag x={long ? 26 : 18} y={long ? 20 : 24} w={long ? 39 : 42} />
-          <text x={long ? 45.5 : 39} y={long ? 80 : 82} textAnchor="middle" fontSize={long ? 26 : 24} fontFamily="Arial,sans-serif" fontWeight={500} fill={C.ink}>AZ</text>
+          <rect x={long ? 27 : 17} y={long ? 62 : 65} width={long ? 37 : 44} height={long ? 27 : 30} rx="4" fill="#f5f6f7" stroke="#d0d5da" strokeWidth="1" />
+          <text x={long ? 45.5 : 39} y={long ? 81 : 86} textAnchor="middle" fontSize={long ? 26 : 24} fontFamily="Arial,sans-serif" fontWeight={500} fill={C.ink}>AZ</text>
           {showsAzChip(country, chip) && (
             <g data-plate-chip="az">
               <rect x={long ? 40.5 : 34} y={long ? 90 : 100} width="10" height="7" rx="1" fill="#c9a227" stroke={C.ink} strokeWidth="0.5" />
