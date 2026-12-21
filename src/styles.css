@@ -160,6 +160,8 @@
   --sidebar-border: rgb(230 240 250 / 14%);
   --sidebar-ring: #69b5ee;
 
+  --about-bg: #162536;
+  --about-panel: #1d2d40;
   --shadow-card: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 24px 48px -28px rgb(0 0 0 / 80%);
   --shadow-glow: 0 10px 34px -8px rgb(105 181 238 / 35%);
   --gradient-photo-fade: linear-gradient(180deg, transparent 40%, rgb(23 37 54 / 95%));
